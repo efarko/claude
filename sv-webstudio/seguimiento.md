@@ -291,3 +291,10 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
 - Seguimiento 2 (el último) a los 8 del 19/11 y 20/11: Lavafast, Toldos y Eventos Mayra, Brianna Shop, Servicios Generales Aedo, Progresol, CECOGESA, Fx Famix, MLC Perú.
 - Seguimiento 1 a 2 del 24/11: CALA Tasaciones, Envolturas Flexibles Huachipa. Tope de 20 por día alcanzado (10 salieron en la mañana, recuperando el 26/11).
 - Quedan para mañana sábado 28/11: seguimiento 1 a los otros 7 del 24/11 (Clínica Lurín, Luppaar, Academia Estudia, nefrología pediátrica, Bodega Sotelo, Estudio Roy Freyre, Licorería Disenzo; Jenfarma no, rebotó) y seguimiento 2 a los 9 del 21/11. Bloqueados: ninguno.
+
+## 28/11/2026 · revisiones 9:51 am y 4:51 pm (terminadas en la noche)
+- Respuesta: Lavanderías Lavafast preguntó "de qué trata" tras el seguimiento 2. Se armó su muestra con los datos de su web (https://lavafast-muestra.vercel.app, responde 200) y se le respondió con el problema de sus teléfonos, la muestra, el precio (S/ 300 o S/ 89 al mes) y la pregunta de a qué WhatsApp escribirle. Entra a clientes.md.
+- Rebote: Arena Producciones (correo nuevo del 28/11, bandeja llena).
+- Seguimiento 2 (el último) a los 9 del 21/11: Montacargas Santiago, Randhulab, Grumem Perú, Embalajes San Isidro, Andamios Mendoza, Refrigeración Delgado, RAVASI, SERVELECOP, GyG Iluminación.
+- Seguimiento 1 a los 7 del 24/11 que quedaban: Clínica Lurín, Luppaar, Academia Estudia, nefrología pediátrica, Bodega Sotelo, Estudio Roy Freyre, Licorería Disenzo. Jenfarma no (rebotó). Bloqueados: ninguno.
+- Lunes 30/11: seguimiento 2 a los del 22/11, seguimiento 1 a los del 25/11 y siguientes; recordatorio a Lavafast si no respondió.
