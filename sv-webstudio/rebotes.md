@@ -27,3 +27,5 @@
 | Arena Producciones (bandeja llena) | (ver hilo en Gmail) | 28/11/2026 |
 | Global Ingenier Electronic (bandeja llena) | (ver hilo en Gmail) | 29/11/2026 |
 | Pisos de Madera VENSAA (falló tras 2 días de demora; ya había recibido el último seguimiento) | (ver hilo en Gmail) | 29/11/2026 |
+| Cesetel & Air | (ver hilo en Gmail) | 30/11/2026 |
+| Logisexport | (ver hilo en Gmail) | 30/11/2026 |

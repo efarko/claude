@@ -302,3 +302,10 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
 ## 30/11/2026 · revisión automática 9:51 am
 - Respuestas: Belleza Puertas Enrollables contestó a los 3 segundos solo con su firma (respuesta automática): se ignora y sigue el flujo normal. Lavafast aún no responde a la muestra del 28/11 (recordatorio el 1/12 si sigue sin responder).
 - Rebotes: Global Ingenier Electronic (correo nuevo del 29/11, bandeja llena) y Pisos VENSAA (el último seguimiento terminó en fallo). Ninguno recibe más.
+
+## 30/11/2026 · revisión automática 4:51 pm
+- Respuestas: ninguna nueva. Lavafast sigue sin responder a la muestra (recordatorio mañana 1/12).
+- Rebotes: Cesetel & Air y Logisexport (correos nuevos del 30/11). No reciben más.
+- Seguimiento 2 (el último) a los 10 del 22/11: Estructuras & Andamios MARC, COGEL, Serviscriba, World Servicios Industriales, Cartones Rumy, X Printer, O-Ring's Home, Santa Patricia, Casa Musical Delgado, Notaría Gutiérrez Pradel.
+- Seguimiento 1 a 10 del 25/11: Casa de Reposo Mandara (segunda dirección, con ejemplo de casa de reposo), Planet Consultores, Fara Sport, Ingesep, Max Grass, Vivero Santa Luisa, Liviandad, MGH Policlínico, Ángeles Celestes, Mi Dulce Hogar. Tope de 20 alcanzado. Bloqueados: ninguno.
+- Mañana 1/12: seguimiento 2 a los del 24/11 (Lurín, Luppaar, Estudia, nefrología, Sotelo, Roy Freyre, Disenzo, CALA, Huachipa; los del 23/11 cumplen el 1/12 también) y seguimiento 1 a los del 26/11 y 27/11.
