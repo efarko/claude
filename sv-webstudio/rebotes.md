@@ -25,3 +25,5 @@
 | Carpintería Metálica Alet | (ver hilo en Gmail) | 24/11/2026 |
 | Casa Mandara | administracion@casamandara.com | 25/11/2026 |
 | Arena Producciones (bandeja llena) | (ver hilo en Gmail) | 28/11/2026 |
+| Global Ingenier Electronic (bandeja llena) | (ver hilo en Gmail) | 29/11/2026 |
+| Pisos de Madera VENSAA (falló tras 2 días de demora; ya había recibido el último seguimiento) | (ver hilo en Gmail) | 29/11/2026 |

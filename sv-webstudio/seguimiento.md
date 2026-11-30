@@ -298,3 +298,7 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
 - Seguimiento 2 (el último) a los 9 del 21/11: Montacargas Santiago, Randhulab, Grumem Perú, Embalajes San Isidro, Andamios Mendoza, Refrigeración Delgado, RAVASI, SERVELECOP, GyG Iluminación.
 - Seguimiento 1 a los 7 del 24/11 que quedaban: Clínica Lurín, Luppaar, Academia Estudia, nefrología pediátrica, Bodega Sotelo, Estudio Roy Freyre, Licorería Disenzo. Jenfarma no (rebotó). Bloqueados: ninguno.
 - Lunes 30/11: seguimiento 2 a los del 22/11, seguimiento 1 a los del 25/11 y siguientes; recordatorio a Lavafast si no respondió.
+
+## 30/11/2026 · revisión automática 9:51 am
+- Respuestas: Belleza Puertas Enrollables contestó a los 3 segundos solo con su firma (respuesta automática): se ignora y sigue el flujo normal. Lavafast aún no responde a la muestra del 28/11 (recordatorio el 1/12 si sigue sin responder).
+- Rebotes: Global Ingenier Electronic (correo nuevo del 29/11, bandeja llena) y Pisos VENSAA (el último seguimiento terminó en fallo). Ninguno recibe más.
