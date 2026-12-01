@@ -313,3 +313,10 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
 ## 1/12/2026 · revisión automática 9:51 am
 - Respuestas: ninguna. Rebotes nuevos: ninguno (Cesetel & Air y Logisexport ya anotados).
 - Lavafast: sin respuesta 2 días después de la muestra; se le mandó el recordatorio corto con el link. Último aviso el 3/12 si sigue sin responder.
+
+## 1/12/2026 · revisión automática 4:51 pm
+- Respuestas: ninguna (Lavafast tampoco). Rebotes nuevos: ninguno; solo un aviso de demora en un correo del 30/11.
+- Seguimiento 2 (el último) a 12: ELUCHO, Baterías Pediátricas, Vaneco, Oxígeno OVAS, IMAGIN, Hnos. Jara, A & H Trading, Muebles de Cuero MCT, Múdate Ya, Merquitex (del 23/11); CALA Tasaciones, Envolturas Flexibles Huachipa (del 24/11).
+- Seguimiento 1 a 8 del 26/11: Instituto Peruano de Cirugía de Mano, New Vision Oftalmología, Ortopedia OTB, Prosevar, Funeraria Rubio, Pekemundo, Vivero Dani, Cevichería Puerto Marino. Tope de 20 alcanzado. Bloqueados: ninguno.
+- Pendientes: Estudio Contable María Romero (seguimiento 1 mañana); Mudanzas J y G en espera (su correo quedó con aviso de demora, sin confirmación de entrega ni de rebote).
+- Mañana 2/12: seguimiento 2 a los 7 del 24/11 (Lurín, Luppaar, Estudia, nefrología, Sotelo, Roy Freyre, Disenzo) y seguimiento 1 a María Romero y los del 27/11.
