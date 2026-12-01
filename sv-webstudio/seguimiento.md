@@ -309,3 +309,7 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
 - Seguimiento 2 (el último) a los 10 del 22/11: Estructuras & Andamios MARC, COGEL, Serviscriba, World Servicios Industriales, Cartones Rumy, X Printer, O-Ring's Home, Santa Patricia, Casa Musical Delgado, Notaría Gutiérrez Pradel.
 - Seguimiento 1 a 10 del 25/11: Casa de Reposo Mandara (segunda dirección, con ejemplo de casa de reposo), Planet Consultores, Fara Sport, Ingesep, Max Grass, Vivero Santa Luisa, Liviandad, MGH Policlínico, Ángeles Celestes, Mi Dulce Hogar. Tope de 20 alcanzado. Bloqueados: ninguno.
 - Mañana 1/12: seguimiento 2 a los del 24/11 (Lurín, Luppaar, Estudia, nefrología, Sotelo, Roy Freyre, Disenzo, CALA, Huachipa; los del 23/11 cumplen el 1/12 también) y seguimiento 1 a los del 26/11 y 27/11.
+
+## 1/12/2026 · revisión automática 9:51 am
+- Respuestas: ninguna. Rebotes nuevos: ninguno (Cesetel & Air y Logisexport ya anotados).
+- Lavafast: sin respuesta 2 días después de la muestra; se le mandó el recordatorio corto con el link. Último aviso el 3/12 si sigue sin responder.
