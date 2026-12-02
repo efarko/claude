@@ -29,3 +29,4 @@
 | Pisos de Madera VENSAA (falló tras 2 días de demora; ya había recibido el último seguimiento) | (ver hilo en Gmail) | 29/11/2026 |
 | Cesetel & Air | (ver hilo en Gmail) | 30/11/2026 |
 | Logisexport | (ver hilo en Gmail) | 30/11/2026 |
+| Instituto Peruano de Cirugía de Mano (rebotó el seguimiento 1 del 1/12) | (ver hilo en Gmail) | 1/12/2026 |

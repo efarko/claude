@@ -320,3 +320,8 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
 - Seguimiento 1 a 8 del 26/11: Instituto Peruano de Cirugía de Mano, New Vision Oftalmología, Ortopedia OTB, Prosevar, Funeraria Rubio, Pekemundo, Vivero Dani, Cevichería Puerto Marino. Tope de 20 alcanzado. Bloqueados: ninguno.
 - Pendientes: Estudio Contable María Romero (seguimiento 1 mañana); Mudanzas J y G en espera (su correo quedó con aviso de demora, sin confirmación de entrega ni de rebote).
 - Mañana 2/12: seguimiento 2 a los 7 del 24/11 (Lurín, Luppaar, Estudia, nefrología, Sotelo, Roy Freyre, Disenzo) y seguimiento 1 a María Romero y los del 27/11.
+
+## 2/12/2026 · revisión automática 9:51 am
+- Respuestas: ninguna de prospectos (Lavafast tampoco).
+- Rebote: Instituto Peruano de Cirugía de Mano (rebotó el seguimiento 1 del 1/12); no recibe más.
+- Esta tarde: seguimiento 2 a los 7 del 24/11 y seguimiento 1 a María Romero y los del 27/11.
