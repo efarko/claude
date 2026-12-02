@@ -325,3 +325,13 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
 - Respuestas: ninguna de prospectos (Lavafast tampoco).
 - Rebote: Instituto Peruano de Cirugía de Mano (rebotó el seguimiento 1 del 1/12); no recibe más.
 - Esta tarde: seguimiento 2 a los 7 del 24/11 y seguimiento 1 a María Romero y los del 27/11.
+
+## 2/12/2026 · revisión automática 4:51 pm
+
+- Respuestas: ningún prospecto respondió. Lavafast sigue sin contestar (último aviso mañana 3/12 si no responde).
+- Rebotes nuevos (originales del 2/12, rechazados con "554 5.7.1 Spam" por el servidor de destino): Cartypal (ventas@), Multiservicios Gamor, Maquin Corp, Contramies. Anotados en rebotes.md. Hay 3 avisos de "Delay" (originales del 1/12) en espera.
+- Seguimiento 2 (último) enviado a los 7 del 24/11: Clínica Lurín, Luppaar Contratistas Generales, Academia Estudia, Dr. Loza (nefrología pediátrica), Bodega Sotelo, Estudio Roy Freyre Abogados, Licorería Disenzo.
+- Seguimiento 1 enviado a 11: Estudio Contable María Romero, Futago Natural, Agua de Mesa Skywater, Saunas Edward's, Train Producción, Hospedaje Benavides, Grabados Fersa, Argormin, Transporte Cárdenas, Hidrosval (con ejemplo de servicio técnico), Correas Adriano.
+- Total del día: 18 seguimientos (tope 20). Bloqueados: ninguno.
+- Mudanzas J y G sigue en espera (solo aviso de demora).
+- Próximos: SEG2 del grupo 25/11 el 4/12; SEG2 del grupo 26/11 el 5/12.

@@ -30,3 +30,7 @@
 | Cesetel & Air | (ver hilo en Gmail) | 30/11/2026 |
 | Logisexport | (ver hilo en Gmail) | 30/11/2026 |
 | Instituto Peruano de Cirugía de Mano (rebotó el seguimiento 1 del 1/12) | (ver hilo en Gmail) | 1/12/2026 |
+| Cartypal (ventas@; bloqueado como spam por el servidor) | (ver hilo en Gmail) | 2/12/2026 |
+| Multiservicios Gamor (bloqueado como spam) | (ver hilo en Gmail) | 2/12/2026 |
+| Maquin Corp (bloqueado como spam) | (ver hilo en Gmail) | 2/12/2026 |
+| Contramies (bloqueado como spam) | (ver hilo en Gmail) | 2/12/2026 |
