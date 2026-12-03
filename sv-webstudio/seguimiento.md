@@ -342,3 +342,13 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
 - Lavafast: sin respuesta. Mandé el último aviso (separada hasta el viernes 4/12). Si no responde, se da por perdida.
 - Rebotes nuevos (seguimientos del 2/12 rechazados con "554 5.7.1 Spam"): Saunas Edward's, Agua de Mesa Skywater, Academia Estudia, Clínica Lurín. Con los 4 de ayer ya son 8 bloqueos por spam en un día.
 - Sin seguimientos de prospección (solo en la corrida de la tarde).
+
+## 3/12/2026 · revisión automática 4:51 pm
+
+- Respuestas: ninguna nueva. El borrador para el Dr. Loza sigue esperando que Franco lo revise. Lavafast no respondió al último aviso (separada hasta el viernes 4/12).
+- Rebotes nuevos: MajudTex (original del 30/11; falló tras varios avisos de demora), Metal Vision, Enertec Perú y Brexton (originales del 3/12). Anotados en rebotes.md.
+- Hallazgo: los originales del 28/11, 29/11 y 30/11 nunca recibieron el seguimiento 1 (quedaron fuera de las corridas anteriores). Hoy empecé por los más antiguos.
+- Seguimiento 1 enviado a 10 (tope reducido a 10 por los bloqueos por spam de los últimos días): Cerrajeros SOS 24 Horas, Termas Emilio, Maderera Fremar, Cartonería Cely, Acrilac, Gottardo, Camelion del Perú, Geomap Perú, Montacargas y Transportes Livia (originales del 28/11) y SIXECOM (29/11).
+- Pendientes de seguimiento 1: el resto del 29/11 (Electrametal, K-Too, Insermaq, Belleza Puertas Enrollables, JA Puertas Enrollables, Emastram, El Mundo del Resorte, SERFISO, Diserparq) y los del 30/11 que no rebotaron (Montacargas y Grúas GC, SICMI Krupp Ascensores, Incorin, Cheirl, De Rivero Industrial, T y T Hydraulic, Elotema). Arena Producciones (segunda dirección) queda fuera por el rebote de la primera.
+- Mañana 4/12: SEG2 del grupo 25/11 (seguimiento 1 del 30/11) y más seguimientos 1 de los pendientes, sumando como máximo 10 si siguen los bloqueos.
+- Bloqueados por permisos: ninguno.

@@ -38,3 +38,7 @@
 | Agua de Mesa Skywater (seguimiento 1 bloqueado como spam) | (ver hilo en Gmail) | 2/12/2026 |
 | Academia Estudia (seguimiento 2 bloqueado como spam) | (ver hilo en Gmail) | 2/12/2026 |
 | Clínica Lurín (seguimiento 2 bloqueado como spam) | (ver hilo en Gmail) | 2/12/2026 |
+| MajudTex (falló tras varios avisos de demora) | (ver hilo en Gmail) | 3/12/2026 |
+| Metal Vision (original del 3/12) | (ver hilo en Gmail) | 3/12/2026 |
+| Enertec Perú (original del 3/12) | (ver hilo en Gmail) | 3/12/2026 |
+| Brexton (original del 3/12) | (ver hilo en Gmail) | 3/12/2026 |
