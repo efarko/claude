@@ -34,3 +34,7 @@
 | Multiservicios Gamor (bloqueado como spam) | (ver hilo en Gmail) | 2/12/2026 |
 | Maquin Corp (bloqueado como spam) | (ver hilo en Gmail) | 2/12/2026 |
 | Contramies (bloqueado como spam) | (ver hilo en Gmail) | 2/12/2026 |
+| Saunas Edward's (seguimiento 1 bloqueado como spam) | (ver hilo en Gmail) | 2/12/2026 |
+| Agua de Mesa Skywater (seguimiento 1 bloqueado como spam) | (ver hilo en Gmail) | 2/12/2026 |
+| Academia Estudia (seguimiento 2 bloqueado como spam) | (ver hilo en Gmail) | 2/12/2026 |
+| Clínica Lurín (seguimiento 2 bloqueado como spam) | (ver hilo en Gmail) | 2/12/2026 |

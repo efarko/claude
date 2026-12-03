@@ -335,3 +335,10 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
 - Total del día: 18 seguimientos (tope 20). Bloqueados: ninguno.
 - Mudanzas J y G sigue en espera (solo aviso de demora).
 - Próximos: SEG2 del grupo 25/11 el 4/12; SEG2 del grupo 26/11 el 5/12.
+
+## 3/12/2026 · revisión automática 9:51 am
+
+- Respuestas: el Dr. Loza (nefrología pediátrica) respondió al seguimiento 2 preguntando cuánto costaría el trabajo y comentando que su proveedor actual (al que le paga mensual) debería arreglarlo. Como pide en la práctica un arreglo puntual que no está en la lista de precios, dejé un borrador para Franco (le sugiere pedir el arreglo a su proveedor u ofrece la landing a S/ 300 o S/ 89 al mes, con muestra gratis) y le avisé.
+- Lavafast: sin respuesta. Mandé el último aviso (separada hasta el viernes 4/12). Si no responde, se da por perdida.
+- Rebotes nuevos (seguimientos del 2/12 rechazados con "554 5.7.1 Spam"): Saunas Edward's, Agua de Mesa Skywater, Academia Estudia, Clínica Lurín. Con los 4 de ayer ya son 8 bloqueos por spam en un día.
+- Sin seguimientos de prospección (solo en la corrida de la tarde).
