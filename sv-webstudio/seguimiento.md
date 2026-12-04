@@ -359,3 +359,13 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
 - Borrador del Dr. Loza: sigue esperando que Franco lo revise y lo envíe.
 - Rebotes: ninguno nuevo (los fallos de las últimas 24 h ya estaban anotados).
 - Esta tarde: SEG2 del grupo 25/11 y seguimientos 1 pendientes del 29/11 y 30/11, máximo 10 en total.
+
+## 4/12/2026 · revisión automática 4:51 pm
+
+- Respuestas: ninguna de prospectos. Lavafast no respondió al último aviso: venta dada por perdida (clientes.md).
+- Borrador del Dr. Loza: sigue sin enviar; lo tiene que revisar Franco.
+- Rebote nuevo: Fire Center (original del 1/12; falló tras 3 días de avisos de demora).
+- Corrección: el grupo del 22/11 (Notaría Gutiérrez Pradel, Casa Musical Delgado, Santa Patricia, etc.) ya había recibido el seguimiento 2 el 30/11; no se les escribe más.
+- Seguimiento 2 (último) enviado a 10 del 25/11: Mi Dulce Hogar, Enfermeras a Domicilio Ángeles Celestes, MGH Policlínico, Liviandad, Vivero Santa Luisa, Max Grass, Ingesep, Fara Sport, Planet Consultores, Casa de Reposo Mandara.
+- Tope del día: 10 (por los bloqueos por spam). Quedan pendientes los seguimientos 1 de 9 del 29/11 y 7 del 30/11, y los SEG2 del grupo 26/11 (seguimiento 1 del 1/12).
+- Bloqueados por permisos: ninguno.

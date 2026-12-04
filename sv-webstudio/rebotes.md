@@ -42,3 +42,4 @@
 | Metal Vision (original del 3/12) | (ver hilo en Gmail) | 3/12/2026 |
 | Enertec Perú (original del 3/12) | (ver hilo en Gmail) | 3/12/2026 |
 | Brexton (original del 3/12) | (ver hilo en Gmail) | 3/12/2026 |
+| Fire Center (falló tras 3 días de avisos de demora) | (ver hilo en Gmail) | 4/12/2026 |
