@@ -352,3 +352,10 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
 - Pendientes de seguimiento 1: el resto del 29/11 (Electrametal, K-Too, Insermaq, Belleza Puertas Enrollables, JA Puertas Enrollables, Emastram, El Mundo del Resorte, SERFISO, Diserparq) y los del 30/11 que no rebotaron (Montacargas y Grúas GC, SICMI Krupp Ascensores, Incorin, Cheirl, De Rivero Industrial, T y T Hydraulic, Elotema). Arena Producciones (segunda dirección) queda fuera por el rebote de la primera.
 - Mañana 4/12: SEG2 del grupo 25/11 (seguimiento 1 del 30/11) y más seguimientos 1 de los pendientes, sumando como máximo 10 si siguen los bloqueos.
 - Bloqueados por permisos: ninguno.
+
+## 4/12/2026 · revisión automática 9:51 am
+
+- Respuestas: ninguna nueva de prospectos ni de Lavafast (su muestra está separada hasta hoy viernes; si no responde, en la corrida de la tarde se da por perdida).
+- Borrador del Dr. Loza: sigue esperando que Franco lo revise y lo envíe.
+- Rebotes: ninguno nuevo (los fallos de las últimas 24 h ya estaban anotados).
+- Esta tarde: SEG2 del grupo 25/11 y seguimientos 1 pendientes del 29/11 y 30/11, máximo 10 en total.
