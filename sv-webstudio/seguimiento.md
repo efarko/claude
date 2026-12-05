@@ -369,3 +369,10 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
 - Seguimiento 2 (último) enviado a 10 del 25/11: Mi Dulce Hogar, Enfermeras a Domicilio Ángeles Celestes, MGH Policlínico, Liviandad, Vivero Santa Luisa, Max Grass, Ingesep, Fara Sport, Planet Consultores, Casa de Reposo Mandara.
 - Tope del día: 10 (por los bloqueos por spam). Quedan pendientes los seguimientos 1 de 9 del 29/11 y 7 del 30/11, y los SEG2 del grupo 26/11 (seguimiento 1 del 1/12).
 - Bloqueados por permisos: ninguno.
+
+## 5/12/2026 · revisión automática 9:51 am
+
+- Respuestas: ninguna de prospectos ni clientes.
+- Borrador del Dr. Loza: sigue esperando que Franco lo revise y envíe.
+- Rebotes: ninguno nuevo (Fire Center ya estaba anotado).
+- Esta tarde: seguimientos 1 pendientes del 29/11 y 30/11, máximo 10.
