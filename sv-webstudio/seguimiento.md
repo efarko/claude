@@ -376,3 +376,11 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
 - Borrador del Dr. Loza: sigue esperando que Franco lo revise y envíe.
 - Rebotes: ninguno nuevo (Fire Center ya estaba anotado).
 - Esta tarde: seguimientos 1 pendientes del 29/11 y 30/11, máximo 10.
+
+## 7/12/2026 — mañana (9:51 am)
+
+- La corrida de la tarde del sábado 5/12 no se ejecutó a tiempo (llegó recién hoy); sus seguimientos se envían esta tarde.
+- Respuestas: ninguna de prospectos ni clientes en los últimos 3 días (solo correo personal).
+- Ventas en curso: ninguna activa a cargo de Claude (Lavafast perdida el 4/12; Fortexa y Adrianzen sin cambios).
+- Rebotes: nada nuevo (Fire Center ya anotado el 4/12).
+- Pendiente de Franco: borrador para Dr. Loza (desde el 2/12).
