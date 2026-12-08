@@ -384,3 +384,16 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
 - Ventas en curso: ninguna activa a cargo de Claude (Lavafast perdida el 4/12; Fortexa y Adrianzen sin cambios).
 - Rebotes: nada nuevo (Fire Center ya anotado el 4/12).
 - Pendiente de Franco: borrador para Dr. Loza (desde el 2/12).
+
+## 7/12/2026 — tarde (4:51 pm)
+
+- Respuestas: ninguna de prospectos ni clientes.
+- Seguimientos 2 enviados (grupo del 26/11; se verificó que cada hilo tenía exactamente 2 mensajes, el último del 1/12): New Vision Servicios Oftalmológicos, Ortopedia OTB, Prosevar, Funeraria Rubio, Pekemundo, Vivero Dani, Cevichería Puerto Marino. Son los últimos; ya no se les escribe más.
+- Seguimiento 1: Electrametal, K-Too e Insermaq (29/11) verificados con 1 mensaje, pero la corrida se cortó antes de enviarlos; quedan para la tarde del 8/12.
+- Rebotes: Heyserg (original del 7/12) y New Vision (su seguimiento 2).
+
+## 8/12/2026 — mañana (9:51 am)
+
+- Respuestas: ninguna. Ventas en curso: ninguna activa a cargo de Claude.
+- Rebotes: los dos de arriba, ya anotados.
+- Pendiente de Franco: borrador para Dr. Loza (desde el 2/12).
