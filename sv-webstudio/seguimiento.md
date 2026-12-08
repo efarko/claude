@@ -397,3 +397,11 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
 - Respuestas: ninguna. Ventas en curso: ninguna activa a cargo de Claude.
 - Rebotes: los dos de arriba, ya anotados.
 - Pendiente de Franco: borrador para Dr. Loza (desde el 2/12).
+
+## 8/12/2026 — tarde (4:51 pm)
+
+- Respuestas: ninguna. Rebotes: nada nuevo (New Vision ya anotado).
+- Seguimientos 2 enviados (originales del 27/11, seguimiento 1 del 2/12; cada hilo verificado con exactamente 2 mensajes): Transporte Cárdenas, Hidrosval, Train Producción, Grabados Fersa, Correas Adriano, Futago Natural, Argormin, Hospedaje Benavides. Son los últimos.
+- Seguimientos 1 enviados (originales del 29/11, verificados con 1 mensaje): Insermaq Energía, K-Too Negociaciones.
+- Total: 10 (tope diario reducido por los bloqueos de spam).
+- Próxima tarde: seguimiento 1 a Electrametal, Belleza, JA Puertas, Emastram, El Mundo del Resorte, SERFISO, Diserparq (29/11) y luego los del 30/11; seguimiento 2 al grupo del 28/11 (seguimiento 1 del 3/12).
