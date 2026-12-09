@@ -411,3 +411,11 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
 - Respuestas: ninguna. Rebotes: ninguno nuevo (los 10 seguimientos del 8/12 no rebotaron).
 - Ventas en curso: ninguna activa a cargo de Claude.
 - Pendiente de Franco: borrador para Dr. Loza (desde el 2/12).
+
+## 9/12/2026 — tarde (4:51 pm)
+
+- Respuestas: ninguna.
+- Rebotes: ninguno. Protocolo Eventos y Graduaciones (original del 8/12) tiene aviso de demora; se espera el resultado final.
+- Seguimientos 2 enviados (seguimiento 1 del 3/12; cada hilo verificado con exactamente 2 mensajes): Cerrajeros SOS 24 Horas, Termas Emilio, Maderera Fremar, Cartonería Cely, Acrilac, Gottardo, Camelion del Perú, Geomap Perú, Montacargas y Transportes Livia (originales del 28/11) y SIXECOM (29/11). Son los últimos.
+- Total: 10 (tope diario).
+- Próxima tarde: seguimiento 1 a Electrametal, Belleza, JA Puertas, Emastram, El Mundo del Resorte, SERFISO, Diserparq (29/11) y luego los del 30/11.
