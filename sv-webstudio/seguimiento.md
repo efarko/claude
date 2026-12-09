@@ -405,3 +405,9 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
 - Seguimientos 1 enviados (originales del 29/11, verificados con 1 mensaje): Insermaq Energía, K-Too Negociaciones.
 - Total: 10 (tope diario reducido por los bloqueos de spam).
 - Próxima tarde: seguimiento 1 a Electrametal, Belleza, JA Puertas, Emastram, El Mundo del Resorte, SERFISO, Diserparq (29/11) y luego los del 30/11; seguimiento 2 al grupo del 28/11 (seguimiento 1 del 3/12).
+
+## 9/12/2026 — mañana (9:51 am)
+
+- Respuestas: ninguna. Rebotes: ninguno nuevo (los 10 seguimientos del 8/12 no rebotaron).
+- Ventas en curso: ninguna activa a cargo de Claude.
+- Pendiente de Franco: borrador para Dr. Loza (desde el 2/12).
