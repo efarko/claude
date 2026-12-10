@@ -425,3 +425,12 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
 - Respuestas: ninguna. Rebotes: ninguno nuevo (los 10 seguimientos 2 del 9/12 no rebotaron; Protocolo Eventos sigue solo con aviso de demora).
 - Ventas en curso: ninguna activa a cargo de Claude.
 - Pendiente de Franco: borrador para Dr. Loza (desde el 2/12).
+
+## 10/12/2026 — tarde (4:51 pm)
+
+- Respuestas: ninguna. Rebotes: ninguno (Protocolo Eventos sigue con aviso de demora).
+- Seguimientos 1 enviados (cada hilo verificado con 1 solo mensaje de Franco; en Belleza el otro mensaje es su respuesta automática con firma, ya ignorada antes):
+  - Originales del 29/11: Electrametal Norperú, Belleza Puertas Enrollables, JA Puertas Enrollables, Emastram, El Mundo del Resorte y O-Ring's, SERFISO, Diserparq V&S.
+  - Originales del 30/11: Montacargas y Grúas GC, SICMI Krupp Ascensores, Incorin.
+- Total: 10 (tope diario).
+- Próximas tardes: seguimiento 1 a Cheirl, De Rivero Industrial, T y T Hydraulic, Elotema (30/11) y los originales de diciembre que ya cumplan 3 días; seguimiento 2 a Insermaq y K-Too desde el 12/12.
