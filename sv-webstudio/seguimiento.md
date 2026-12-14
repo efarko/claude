@@ -434,3 +434,15 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
   - Originales del 30/11: Montacargas y Grúas GC, SICMI Krupp Ascensores, Incorin.
 - Total: 10 (tope diario).
 - Próximas tardes: seguimiento 1 a Cheirl, De Rivero Industrial, T y T Hydraulic, Elotema (30/11) y los originales de diciembre que ya cumplan 3 días; seguimiento 2 a Insermaq y K-Too desde el 12/12.
+
+## 11/12 y 12/12/2026 — corridas no ejecutadas
+
+- Las 4 corridas del viernes 11/12 y sábado 12/12 no se ejecutaron a tiempo (llegaron recién el lunes 14/12). No se enviaron seguimientos esos días.
+
+## 14/12/2026 — mañana (9:51 am), revisando desde el 10/12
+
+- Respuestas: ninguna real. Belleza Puertas Enrollables volvió a contestar solo con su firma (respuesta automática al seguimiento 1): se ignora.
+- Ventas en curso: ninguna activa a cargo de Claude.
+- Rebotes: Protocolo Eventos y Graduaciones (11/12), Chatarra Los Alpes, Erkom Perú y Florería Kusuma (13/12). Anotados en rebotes.md.
+- Pendiente de Franco: borrador para Dr. Loza (desde el 2/12).
+- Esta tarde: seguimiento 2 a Insermaq y K-Too (seguimiento 1 del 8/12); seguimiento 1 a Cheirl, De Rivero Industrial, T y T Hydraulic, Elotema (30/11) y a los originales de diciembre con 3 días o más; tope 10.

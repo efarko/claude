@@ -45,3 +45,7 @@
 | Fire Center (falló tras 3 días de avisos de demora) | (ver hilo en Gmail) | 4/12/2026 |
 | Heyserg (original del 7/12, bloqueado por el servidor) | (ver hilo en Gmail) | 7/12/2026 |
 | New Vision Servicios Oftalmológicos (el seguimiento 2 rebotó) | (ver hilo en Gmail) | 7/12/2026 |
+| Protocolo Eventos y Graduaciones (original del 8/12, bandeja llena tras avisos de demora) | (ver hilo en Gmail) | 11/12/2026 |
+| Chatarra Los Alpes (original del 10/12, bandeja llena tras avisos de demora) | (ver hilo en Gmail) | 13/12/2026 |
+| Erkom Perú (original del 13/12, bloqueado por el servidor) | (ver hilo en Gmail) | 13/12/2026 |
+| Florería Kusuma (original del 13/12, servidor mal configurado) | (ver hilo en Gmail) | 13/12/2026 |
