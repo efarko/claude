@@ -446,3 +446,14 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
 - Rebotes: Protocolo Eventos y Graduaciones (11/12), Chatarra Los Alpes, Erkom Perú y Florería Kusuma (13/12). Anotados en rebotes.md.
 - Pendiente de Franco: borrador para Dr. Loza (desde el 2/12).
 - Esta tarde: seguimiento 2 a Insermaq y K-Too (seguimiento 1 del 8/12); seguimiento 1 a Cheirl, De Rivero Industrial, T y T Hydraulic, Elotema (30/11) y a los originales de diciembre con 3 días o más; tope 10.
+
+## 14/12/2026 — tarde (4:51 pm)
+
+- Respuestas: ninguna de prospectos ni clientes (solo correos personales: Figma, Perplexity).
+- Ventas en curso: sin cambios (Fortexa interesado, Adrianzen en pausa; borrador de Dr. Loza sigue esperando a Franco).
+- Rebotes: ninguno nuevo. Peru Vertical (13/12) tiene solo un aviso de demora (Delay); Gmail sigue intentando, se anota si llega el fallo.
+- Seguimientos enviados (10, tope diario; cada hilo verificado antes):
+  - Seguimiento 2 (último): Insermaq Energía, K-Too Negociaciones (seguimiento 1 del 8/12); Electrametal Norperú, Belleza Puertas Enrollables, JA Puertas Enrollables, Emastram (seguimiento 1 del 10/12). Correos: (ver hilo en Gmail).
+  - Seguimiento 1: Cheirl, De Rivero Industrial, T y T Hydraulic (con ejemplo de taller), Elotema (originales del 30/11). Correos: (ver hilo en Gmail).
+- Bloqueados: ninguno.
+- Próxima tarde: seguimiento 2 a El Mundo del Resorte, SERFISO, Diserparq (29/11) y Montacargas y Grúas GC, SICMI Krupp, Incorin (30/11); luego seguimiento 1 a los originales de diciembre con 3 días o más.
