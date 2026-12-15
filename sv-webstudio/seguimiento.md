@@ -464,3 +464,14 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
 - Ventas en curso: sin cambios (Fortexa interesado, Adrianzen en pausa; borrador de Dr. Loza sigue esperando a Franco).
 - Rebotes: ninguno nuevo. Peru Vertical sigue solo con aviso de demora (Delay).
 - Seguimientos: no tocan en la corrida de la mañana.
+
+## 15/12/2026 — tarde (4:51 pm)
+
+- Respuestas: ninguna de prospectos ni clientes.
+- Ventas en curso: sin cambios (Fortexa interesado, Adrianzen en pausa; borrador de Dr. Loza sigue esperando a Franco).
+- Rebotes: ninguno nuevo. Peru Vertical tiene un segundo aviso de demora (Gmail reintenta 21 h más); si llega el fallo se anota.
+- Seguimientos enviados (10, tope diario; cada hilo verificado antes):
+  - Seguimiento 2 (último): El Mundo del Resorte y O-Ring's, SERFISO, Diserparq V&S (29/11); Montacargas y Grúas GC, SICMI Krupp Ascensores, Incorin (30/11). Correos: (ver hilo en Gmail).
+  - Seguimiento 1 (originales del 1/12): Laminart, Rafa Gas, Puertas Automáticas Ralf, Drek. Correos: (ver hilo en Gmail).
+- Bloqueados: ninguno.
+- Próxima tarde: seguimiento 1 al resto del 1/12 (Transporte Gretta, Puertas Enrollables Neira, Agromallas Perú, Excavaciones GC7) y luego los del 2/12 que no rebotaron; seguimiento 2 a Cheirl, De Rivero, T y T Hydraulic y Elotema desde el 18/12.
