@@ -457,3 +457,10 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
   - Seguimiento 1: Cheirl, De Rivero Industrial, T y T Hydraulic (con ejemplo de taller), Elotema (originales del 30/11). Correos: (ver hilo en Gmail).
 - Bloqueados: ninguno.
 - Próxima tarde: seguimiento 2 a El Mundo del Resorte, SERFISO, Diserparq (29/11) y Montacargas y Grúas GC, SICMI Krupp, Incorin (30/11); luego seguimiento 1 a los originales de diciembre con 3 días o más.
+
+## 15/12/2026 — mañana (9:51 am)
+
+- Respuestas: ninguna real. Belleza Puertas Enrollables volvió a contestar solo con su firma (respuesta automática al seguimiento 2): se ignora; su hilo queda cerrado.
+- Ventas en curso: sin cambios (Fortexa interesado, Adrianzen en pausa; borrador de Dr. Loza sigue esperando a Franco).
+- Rebotes: ninguno nuevo. Peru Vertical sigue solo con aviso de demora (Delay).
+- Seguimientos: no tocan en la corrida de la mañana.
