@@ -482,3 +482,15 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
 - Ventas en curso: sin cambios (Fortexa interesado, Adrianzen en pausa; borrador de Dr. Loza sigue esperando a Franco).
 - Rebotes: ninguno nuevo. Peru Vertical sigue sin fallo definitivo (solo avisos de demora).
 - Seguimientos: no tocan en la corrida de la mañana.
+
+## 16/12/2026 — tarde (4:51 pm)
+
+- Respuestas: ninguna de prospectos ni clientes.
+- Ventas en curso: sin cambios (Fortexa interesado, Adrianzen en pausa; borrador de Dr. Loza sigue esperando a Franco).
+- Rebotes: Peru Vertical (original del 13/12) falló definitivamente por bandeja llena tras los avisos de demora. Anotado en rebotes.md.
+- Seguimientos 1 enviados (10, tope diario; cada hilo verificado con 1 solo mensaje):
+  - Originales del 1/12: Transporte Gretta, Puertas Enrollables Neira, Agromallas Perú, Excavaciones GC7.
+  - Originales del 2/12: Insertec Services, Economadera, Logística de Lubricantes, Comercial El Ingenio, Cielo, Afiladuría Afiher (con ejemplo de taller).
+  - Correos: (ver hilo en Gmail).
+- Bloqueados: ninguno.
+- Próxima tarde: seguimiento 1 al resto del 2/12 que no rebotó (Cartypal segunda dirección, Maquindustria Solis, Todo Fresco, FJC Automatización) y luego los del 3/12; seguimiento 2 a Cheirl, De Rivero, T y T Hydraulic y Elotema desde el 18/12.

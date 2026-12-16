@@ -49,3 +49,4 @@
 | Chatarra Los Alpes (original del 10/12, bandeja llena tras avisos de demora) | (ver hilo en Gmail) | 13/12/2026 |
 | Erkom Perú (original del 13/12, bloqueado por el servidor) | (ver hilo en Gmail) | 13/12/2026 |
 | Florería Kusuma (original del 13/12, servidor mal configurado) | (ver hilo en Gmail) | 13/12/2026 |
+| Peru Vertical (bandeja llena) | (ver hilo en Gmail) | 16/12/2026 |
