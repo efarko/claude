@@ -475,3 +475,10 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
   - Seguimiento 1 (originales del 1/12): Laminart, Rafa Gas, Puertas Automáticas Ralf, Drek. Correos: (ver hilo en Gmail).
 - Bloqueados: ninguno.
 - Próxima tarde: seguimiento 1 al resto del 1/12 (Transporte Gretta, Puertas Enrollables Neira, Agromallas Perú, Excavaciones GC7) y luego los del 2/12 que no rebotaron; seguimiento 2 a Cheirl, De Rivero, T y T Hydraulic y Elotema desde el 18/12.
+
+## 16/12/2026 — mañana (9:51 am)
+
+- Respuestas: ninguna de prospectos ni clientes.
+- Ventas en curso: sin cambios (Fortexa interesado, Adrianzen en pausa; borrador de Dr. Loza sigue esperando a Franco).
+- Rebotes: ninguno nuevo. Peru Vertical sigue sin fallo definitivo (solo avisos de demora).
+- Seguimientos: no tocan en la corrida de la mañana.
