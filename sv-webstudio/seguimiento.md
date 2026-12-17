@@ -501,3 +501,15 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
 - Ventas en curso: sin cambios (Fortexa interesado, Adrianzen en pausa; borrador de Dr. Loza sigue esperando a Franco).
 - Rebotes: ninguno nuevo (Peru Vertical ya anotado ayer).
 - Seguimientos: no tocan en la corrida de la mañana.
+
+## 17/12/2026 — tarde (4:51 pm)
+
+- Respuestas: ninguna de prospectos ni clientes.
+- Ventas en curso: sin cambios (Fortexa interesado, Adrianzen en pausa; borrador de Dr. Loza sigue esperando a Franco).
+- Rebotes: ninguno nuevo.
+- Seguimientos 1 enviados (10, tope diario; cada hilo verificado con 1 solo mensaje):
+  - Originales del 2/12: Maquindustria Solis (con ejemplo de taller), Todo Fresco, FJC Automatización y Control. Cartypal (segunda dirección) se omite porque el negocio ya está en rebotes.md.
+  - Originales del 3/12: Ascensores Aguilar (con ejemplo de servicio técnico), Emerson Diesel, Maquinarias y Repuestos, FULL S.A.C., Inoxidables Peruanos, ADESCO, JP Cars (con ejemplo de taller).
+  - Correos: (ver hilo en Gmail).
+- Bloqueados: ninguno.
+- Próxima tarde (18/12): seguimiento 2 a Cheirl, De Rivero Industrial, T y T Hydraulic y Elotema (seguimiento 1 del 14/12); seguimiento 1 a Arqcua y Neodental (3/12) y luego los del 4/12.
