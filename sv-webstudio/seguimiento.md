@@ -494,3 +494,10 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
   - Correos: (ver hilo en Gmail).
 - Bloqueados: ninguno.
 - Próxima tarde: seguimiento 1 al resto del 2/12 que no rebotó (Cartypal segunda dirección, Maquindustria Solis, Todo Fresco, FJC Automatización) y luego los del 3/12; seguimiento 2 a Cheirl, De Rivero, T y T Hydraulic y Elotema desde el 18/12.
+
+## 17/12/2026 — mañana (9:51 am)
+
+- Respuestas: ninguna de prospectos ni clientes.
+- Ventas en curso: sin cambios (Fortexa interesado, Adrianzen en pausa; borrador de Dr. Loza sigue esperando a Franco).
+- Rebotes: ninguno nuevo (Peru Vertical ya anotado ayer).
+- Seguimientos: no tocan en la corrida de la mañana.
