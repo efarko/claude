@@ -521,3 +521,15 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
 - Ventas en curso: sin cambios (Fortexa interesado, Adrianzen en pausa).
 - Seguimientos: no tocan en la mañana.
 - Próxima tarde (18/12): seguimiento 2 a Cheirl, De Rivero Industrial, T y T Hydraulic y Elotema (seguimiento 1 del 14/12); seguimiento 1 a Arqcua y Neodental (3/12) y luego los del 4/12.
+
+## 18/12/2026 — corrida de la tarde (4:51 pm Lima)
+
+- Respuestas: ninguna nueva en la bandeja.
+- Rebotes: ninguno nuevo.
+- Ventas en curso: sin cambios (Fortexa interesado, Adrianzen en pausa).
+- Seguimientos enviados (10, tope diario; cada hilo verificado con get_thread):
+  - Seguimiento 2 (último; seguimiento 1 del 14/12): Cheirl, De Rivero Industrial, T y T Hydraulic, Elotema — (ver hilo en Gmail). Hilos cerrados.
+  - Seguimiento 1 (originales del 3/12): Arqcua, Neodental (con ejemplo dental) — (ver hilo en Gmail).
+  - Seguimiento 1 (originales del 4/12): Electrónica Digital ABC Reqflor, Agencia de Empleos Angélica, Copitécnica Import (con ejemplo de servicio técnico), Pecológico — (ver hilo en Gmail).
+- Bloqueados: ninguno.
+- Próxima tarde (19/12): seguimiento 2 a Laminart, Rafa Gas, Puertas Automáticas Ralf y Drek (seguimiento 1 del 15/12); seguimiento 1 a Rebobinados JB, Kenex, Romero Express, Mellizo Drilling, Corporación Kaelsa, Green Grow Agro (4/12).
