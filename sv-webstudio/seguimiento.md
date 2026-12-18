@@ -513,3 +513,11 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
   - Correos: (ver hilo en Gmail).
 - Bloqueados: ninguno.
 - Próxima tarde (18/12): seguimiento 2 a Cheirl, De Rivero Industrial, T y T Hydraulic y Elotema (seguimiento 1 del 14/12); seguimiento 1 a Arqcua y Neodental (3/12) y luego los del 4/12.
+
+## 18/12/2026 — corrida de la mañana (9:51 Lima)
+
+- Respuestas: ninguna nueva en la bandeja.
+- Rebotes: ninguno nuevo.
+- Ventas en curso: sin cambios (Fortexa interesado, Adrianzen en pausa).
+- Seguimientos: no tocan en la mañana.
+- Próxima tarde (18/12): seguimiento 2 a Cheirl, De Rivero Industrial, T y T Hydraulic y Elotema (seguimiento 1 del 14/12); seguimiento 1 a Arqcua y Neodental (3/12) y luego los del 4/12.
