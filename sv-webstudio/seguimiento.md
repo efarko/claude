@@ -533,3 +533,10 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
   - Seguimiento 1 (originales del 4/12): Electrónica Digital ABC Reqflor, Agencia de Empleos Angélica, Copitécnica Import (con ejemplo de servicio técnico), Pecológico — (ver hilo en Gmail).
 - Bloqueados: ninguno.
 - Próxima tarde (19/12): seguimiento 2 a Laminart, Rafa Gas, Puertas Automáticas Ralf y Drek (seguimiento 1 del 15/12); seguimiento 1 a Rebobinados JB, Kenex, Romero Express, Mellizo Drilling, Corporación Kaelsa, Green Grow Agro (4/12).
+
+## 19/12/2026 — corrida de la mañana (9:51 Lima)
+
+- Cambio de rutina: desde hoy Franco quitó la prospección por correo. Ya no se mandan correos en frío ni seguimientos 1 o 2. Los seguimientos que estaban previstos para el 19/12 y después quedan cancelados.
+- Respuestas: ninguna nueva en la bandeja.
+- Rebotes: ninguno nuevo.
+- Ventas en curso: sin cambios (Fortexa interesado, Adrianzen en pausa).
