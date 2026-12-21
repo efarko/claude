@@ -547,3 +547,9 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
 - Rebotes: ninguno nuevo.
 - Ventas en curso: sin cambios (Fortexa interesado, Adrianzen en pausa).
 - Seguimientos de prospección: ya no se envían (cambio del 19/12).
+
+## 21/12/2026 — corrida de la mañana (9:51 Lima)
+
+- Respuestas (revisado desde el sábado 19/12): ninguna de prospectos ni clientes; solo correo personal.
+- Rebotes: ninguno nuevo.
+- Ventas en curso: sin cambios (Fortexa interesado, Adrianzen en pausa).
