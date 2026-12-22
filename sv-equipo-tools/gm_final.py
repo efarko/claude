@@ -23,6 +23,24 @@ def dominio(w): return re.sub(r'^https?://(www\.)?', '', w or '').split('/')[0].
 src, dst, fecha = sys.argv[1:]
 d = json.load(open(src))
 ORDEN = ['casas de reposo', 'clínica dental', 'fisioterapia', 'podología', 'terapia de lenguaje', 'psicología', 'veterinaria', 'centro de estética', 'salud']
+# Mensaje «número + plazo» (Franco, 21/12/2026): primero lo que hacemos por su rubro, luego su fallo, y plazos que dependen
+# solo de nosotros (muestra en 48 h, web lista en 2 o 3 días según el pedido). Nunca prometer una cantidad de citas o clientes.
+RUBRO = {'casas de reposo': ('casas de reposo', 'reciban más consultas de familias'), 'clínica dental': ('clínicas dentales', 'consigan más citas'),
+         'fisioterapia': ('centros de fisioterapia', 'consigan más citas'), 'podología': ('centros de podología', 'consigan más citas'),
+         'terapia de lenguaje': ('centros de terapia de lenguaje', 'consigan más citas'), 'psicología': ('consultorios de psicología', 'consigan más citas'),
+         'veterinaria': ('veterinarias', 'consigan más citas'), 'centro de estética': ('centros de estética', 'consigan más citas'),
+         'salud': ('consultorios de salud', 'consigan más citas')}
+def msg_plazo(x, nom, r, quien):
+    rubro, logro = RUBRO.get(x['category'], RUBRO['salud'])
+    if not x['web']:
+        fallo = "Todavía no tienen web propia, y quien los busca desde el celular suele irse con el siguiente resultado"
+        oferta = "una muestra de su web"
+    else:
+        fallo = f"Revisé su web desde el celular: {x['problem']}, así que algunos {quien} se van sin escribirles"
+        oferta = "una muestra de su web arreglada"
+    return (f"Hola, buenas. Soy {{closer}}, de SV WebStudio. Hacemos que {rubro} de Lima {logro} por WhatsApp con una web pensada para el celular. "
+            f"Vi {nom} en Google Maps ({r} de calificación, {x['reviews']} reseñas). {fallo}. "
+            f"Les preparamos gratis {oferta} en 48 horas y, si les gusta, la dejamos lista en 2 o 3 días, según lo que necesiten. ¿Se la preparo?")
 rows = []
 for x in d:
     if 'skip' in x or not x.get('problem'): continue
@@ -39,10 +57,12 @@ for x in d:
                "Les preparamos gratis una muestra de cómo se vería su web arreglada, para que la vean en su celular, sin compromiso. ¿Se la envío por aquí?")
     phones = [{'label': 'Fijo', 'tel': x['fijo']}] if x.get('fijo') else []
     rows.append({'name': x['name'], 'category': x['category'], 'district': x['district'], 'web': x['web'], 'problem': x['problem'], 'need': x['need'],
-                 'wa': x['wa'], 'phones': phones, 'source': f"Google Maps {fecha} ({r}★, {x['reviews']} reseñas)", 'msg': msg[:600],
+                 'wa': x['wa'], 'phones': phones, 'source': f"Google Maps {fecha} ({r}★, {x['reviews']} reseñas)", 'msg': msg[:600], '_plazo': msg_plazo(x, nom, r, quien)[:600],
                  '_score': (ORDEN.index(x['category']) if x['category'] in ORDEN else 9, 0 if not x['web'] else 1, -x['reviews'])})
 rows.sort(key=lambda r: r['_score'])
-for r in rows: r.pop('_score')
+for i, r in enumerate(rows):
+    r.pop('_score'); plazo = r.pop('_plazo')
+    if i % 3 != 2: r['msg'] = plazo  # 2 de cada 3 con «número + plazo»; el resto con el mensaje de antes, para comparar respuestas
 json.dump(rows, open(dst, 'w'), ensure_ascii=False, indent=1)
 here = os.path.dirname(os.path.abspath(__file__))
 with open(os.path.join(here, 'exportados.txt'), 'a', encoding='utf-8') as f:
