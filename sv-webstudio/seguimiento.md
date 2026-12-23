@@ -578,3 +578,9 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
 - Respuestas: ninguna nueva.
 - Rebotes: ninguno nuevo.
 - Ventas en curso: sin cambios (Fortexa interesado, Adrianzen en pausa).
+
+## 23/12/2026 — corrida de la tarde (4:51 pm Lima)
+
+- Respuestas: ninguna nueva.
+- Rebotes: ninguno nuevo.
+- Ventas en curso: sin cambios (Fortexa interesado, Adrianzen en pausa).
