@@ -36,7 +36,7 @@ async function assignWa(tx, u, day) {
     // Si sobran (p. ej. tras cambiar el tope), los que aún no se enviaron vuelven a la bolsa, primero los normales.
     await tx`update prospects set wa_state = 'pool', wa_user = null, wa_day = null
       where id in (select id from prospects where wa_user = ${u.id} and wa_day = ${day} and wa_state = 'assigned'
-                   order by (reserved_for is not null), priority, id desc limit ${have - u.wa_daily})`;
+                   order by (reserved_for is not null), zone_rank, priority, id desc limit ${have - u.wa_daily})`;
     return 0;
   }
   let need = u.wa_daily - have;

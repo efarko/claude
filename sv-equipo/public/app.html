@@ -220,11 +220,11 @@ function factsBox(f) {
   const stars = f.rating != null ? `${String(f.rating).replace('.', ',')} de 5` : null;
   const rev = f.reviews != null ? `${f.reviews} ${f.reviews === 1 ? 'reseña' : 'reseñas'}` : null;
   return h('dl', { class: 'facts' },
-    ...row('Dónde está', f.address || f.district || none('Sin dato'), f.address && f.district && !f.address.includes(f.district) ? `, ${f.district}` : '', f.topZone ? h('span', { class: 'chip new' }, 'Zona prioritaria') : '',
+    ...row('Dónde está', f.address || f.district || none('Sin dato'), !f.address && f.district ? none('(según la búsqueda, confírmalo en Maps)') : '', f.address && f.district && !f.address.includes(f.district) ? `, ${f.district}` : '', f.topZone ? h('span', { class: 'chip new' }, 'Zona prioritaria') : '',
       h('a', { href: f.maps, target: '_blank', rel: 'noopener' }, f.mapsExact ? 'Ver en Google Maps' : 'Buscar en Google Maps')),
     ...row('Rubro', f.category || none('Sin dato')),
     ...row('En Google', stars || rev ? [stars, rev].filter(Boolean).join(' · ') : none('Sin dato: míralo en Maps')),
-    ...row('Clientela', f.reviews >= 50 ? 'Muchas reseñas: es probable que tenga clientes frecuentes' : none('Sin dato: pregúntale si sus clientes vuelven')),
+    ...row('Clientela', none(f.reviews >= 50 ? 'Tiene bastante movimiento por sus reseñas, pero no se sabe si sus clientes vuelven: pregúntale' : 'Sin dato: pregúntale si sus clientes vuelven')),
     ...row('Abierto desde', f.since ? String(f.since) : none('Sin dato: pregúntale hace cuánto atiende')),
     ...row('Web', f.web ? h('a', { href: /^https?:\/\//i.test(f.web) ? f.web : `https://${f.web}`, target: '_blank', rel: 'noopener' }, f.web.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')) : 'No tiene web registrada'),
   );
@@ -247,6 +247,7 @@ function callCard(p) {
   const phones = h('div', { class: 'phones' }, (p.phones || []).map((ph) => {
     const a = h('a', { class: 'btn dark', href: 'tel:' + ph.tel }, icon('phone'), `Llamar · ${ph.label}`, h('span', { class: 'num' }, ph.show));
     a.addEventListener('click', () => {
+      if (tel !== ph.tel) setWho(null); // otro número: quién contestó se marca de nuevo
       tel = ph.tel;
       sessionStorage.setItem(telKey, tel);
       fetch('/api/closer?a=dial', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', 'X-SV': '1' }, body: JSON.stringify({ id: p.id }) }).catch(() => {});
@@ -259,10 +260,14 @@ function callCard(p) {
   const whoBtns = [['owner', 'Dueño'], ['manager', 'Encargado'], ['reception', 'Recepción o caja']].map(([k, label]) =>
     h('button', { class: 'res answered', type: 'button', 'aria-pressed': 'false', onclick: () => {
       if (!tel) return toast('Primero toca el número al que llamaste.');
-      who = who === k ? null : k;
-      whoBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(['owner', 'manager', 'reception'][i] === who)));
-      whoName.hidden = !who;
+      setWho(who === k ? null : k);
     } }, label));
+  function setWho(k) {
+    who = k;
+    whoBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(['owner', 'manager', 'reception'][i] === k)));
+    whoName.hidden = !k;
+    if (!k) whoName.value = '';
+  }
 
   const left = h('div', { class: 'call-col' },
     h('div', { class: 'row' }, h('div', { style: 'min-width:0' }, h('div', { class: 'name', style: 'font-size:22px' }, p.name), h('p', { class: 'problem' }, p.problem || '')), needChip(p.need)),

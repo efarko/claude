@@ -99,7 +99,7 @@ alter table prospects add column if not exists since_year int;
 alter table prospects add column if not exists maps_url text;
 -- Prioridad por zona: la calcula la base sola. Se rehace únicamente cuando cambia ZONES_VERSION.
 do $$ begin
-  if not exists (select 1 from meta where k = 'zones_version' and v = '${ZONES_VERSION}') then
+  if not exists (select 1 from meta where k = 'zones_version' and v::int >= ${ZONES_VERSION}) then
     alter table prospects drop column if exists zone_rank;
     alter table prospects add column zone_rank int generated always as ${ZONE_RANK_SQL} stored;
     insert into meta (k, v) values ('zones_version', '${ZONES_VERSION}') on conflict (k) do update set v = excluded.v;

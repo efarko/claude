@@ -42,7 +42,7 @@ const num = (v, min, max) => {
 const int = (v, min, max) => { const n = num(v, min, max); return n === null ? null : Math.round(n); };
 const mapsUrl = (v) => {
   const s = str(v, 1000);
-  return s && /^https:\/\/(www\.google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.app\.goo\.gl)\//.test(s) ? s : null;
+  return s && /^https:\/\/(www\.google\.com(\.pe)?\/maps|maps\.google\.com(\.pe)?|maps\.app\.goo\.gl)\//.test(s) ? s : null;
 };
 
 export function normalize(raw) {
@@ -79,7 +79,7 @@ export function normalize(raw) {
       call_state: phones.length ? 'pool' : 'none',
       source: str(raw.source, 60),
       rating: num(raw.rating, 1, 5),
-      reviews: int(raw.reviews ?? raw['reseñas'], 0, 1000000),
+      reviews: int(String(raw.reviews ?? raw['reseñas'] ?? '').replace(/[.,\s]/g, ''), 0, 1000000),
       address: str(raw.address ?? raw.direccion, 160),
       since_year: int(raw.since ?? raw.desde, 1850, new Date().getFullYear()),
       maps_url: mapsUrl(raw.maps),
