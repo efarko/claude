@@ -3,8 +3,11 @@ import { factsOf } from './facts.js';
 import { firstName } from './auth.js';
 
 const lower = (s) => (s ? s.charAt(0).toLowerCase() + s.slice(1) : '');
+// Los fallos a veces llegan escritos de «tú»; los mensajes tratan de usted.
+const USTED = { tu: 'su', tus: 'sus', tienes: 'tienen', apareces: 'aparecen', te: 'les' };
+const problemOf = (p) => lower(p.problem || '').replace(/(?<![\p{L}\d./@-])(tus?|tienes|apareces|te)(?![\p{L}\d./@-])/giu, (w) => USTED[w.toLowerCase()]);
 const fill = (tpl, p, closer) =>
-  tpl.replaceAll('{closer}', closer).replaceAll('{negocio}', p.name).replaceAll('{problema}', lower(p.problem || ''));
+  tpl.replaceAll('{closer}', closer).replaceAll('{negocio}', p.name).replaceAll('{problema}', problemOf(p));
 
 function greeting() {
   const h = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Lima', hour: 'numeric', hour12: false }).format(new Date()));
@@ -231,7 +234,7 @@ export function callScript(p, userName) {
   const issue = issueOf(p);
   const plan = planOf(p);
   const nueva = isNew(p, issue);
-  const problema = lower(p.problem || (nueva ? 'no tiene una página web propia' : 'tiene algunos detalles que hacen perder clientes'));
+  const problema = problemOf(p) || (nueva ? 'no tiene una página web propia' : 'tiene algunos detalles que hacen perder clientes');
 
   const caso = casoDe(p);
 
