@@ -15,6 +15,10 @@ def misma_marca(m, rubro, conocidas):
     return any((m == o or (min(len(m), len(o)) >= 7 and (m.startswith(o) or o.startswith(m)))) and (rubro in cats or '*' in cats)
                for o, cats in conocidas.items())
 def dominio(w): return re.sub(r'^https?://(www\.)?', '', w or '').split('/')[0].lower()
+# San Juan de Miraflores va antes que Miraflores para no confundirlos.
+DISTRITOS = ['San Juan de Miraflores', 'San Juan de Lurigancho', 'Villa María del Triunfo', 'Villa El Salvador', 'San Martín de Porres', 'Santiago de Surco', 'Magdalena del Mar', 'Pueblo Libre',
+             'Jesús María', 'San Isidro', 'San Miguel', 'San Borja', 'San Luis', 'La Molina', 'La Victoria', 'Los Olivos', 'Miraflores', 'Barranco', 'Surquillo', 'Chorrillos', 'Lince', 'Breña', 'Rímac',
+             'Independencia', 'Comas', 'Ate', 'Santa Anita', 'El Agustino', 'Carabayllo', 'Puente Piedra', 'Lurín']
 status, salida, *ins = sys.argv[1:]
 known = {norm(n) for n in json.load(open(status)).get('names', [])}
 known_wa, known_dom = set(), set()
@@ -48,13 +52,16 @@ for x in rows:
     if web and dom[re.sub(r'^https?://(www\.)?', '', web).split('/')[0]] >= 3: continue  # cadena con varias sedes
     district = re.sub(r'^(?:casa de reposo|centro geri[aá]trico|cl[ií]nica dental|consultorio dental|dentista|ortodoncia|fisioterapia|terapia f[ií]sica|pod[oó]logo|podolog[ií]a|terapia de lenguaje|psic[oó]logo infantil|psic[oó]logo|veterinaria|centro de est[eé]tica)\s+', '', q, flags=re.I)
     if district != 'Cercado de Lima': district = district.replace(' Lima', '')
+    # La dirección real manda sobre el distrito que se buscó (Google mezcla distritos vecinos).
+    addr = x.get('addr') or ''
+    district = next((z for z in DISTRITOS if f' {norm(z)} ' in f" {norm(addr.partition(',')[2])} "), district)
     m, d = marca(x['name']), dominio(web)
     if misma_marca(m, rubro, known_marca) or (web and d in known_dom): continue  # otra sede de una marca ya usada
     if m: known_marca[m].add(rubro)
     if web: known_dom.add(d)
     seen.add(k); known_wa.add(x['wa'])
     out.append({'name': x['name'].translate(CYR).strip(), 'category': rubro, 'district': district, 'web': web, 'wa': x['wa'], 'fijo': x.get('fijo', ''),
-                'rating': x['rating'], 'reviews': x['reviews'], 'maps': x['maps']})
+                'rating': x['rating'], 'reviews': x['reviews'], 'maps': x['maps'], 'address': addr})
 json.dump(out, open(salida, 'w'), ensure_ascii=False, indent=1)
 print(len(rows), 'resultados ->', len(out), 'candidatos;', sum(1 for o in out if not o['web']), 'sin web propia')
 print(collections.Counter(o['category'] for o in out))

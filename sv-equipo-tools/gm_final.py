@@ -43,7 +43,9 @@ def msg_plazo(x, nom, r, quien):
             f"Les preparamos gratis {oferta} en 48 horas y, si les gusta, la dejamos lista en 2 o 3 días, según lo que necesiten. ¿Se la preparo?")
 # Zonas que Franco quiere primero (26/12/2026). Mismas listas que sv-equipo/lib/zones.js.
 ZONAS = [re.compile(r'miraflores|san isidro|barranco|san miguel', re.I), re.compile(r'san borja|surco|la molina|magdalena', re.I)]
-def zona(x): return next((i for i, z in enumerate(ZONAS) if z.search(x['district'] or '')), len(ZONAS))
+def zona(x):
+    if re.search('san juan de miraflores', x['district'] or '', re.I): return len(ZONAS)  # es otro distrito
+    return next((i for i, z in enumerate(ZONAS) if z.search(x['district'] or '')), len(ZONAS))
 rows = []
 for x in d:
     if 'skip' in x or not x.get('problem'): continue
@@ -60,7 +62,7 @@ for x in d:
                "Les preparamos gratis una muestra de cómo se vería su web arreglada, para que la vean en su celular, sin compromiso. ¿Se la envío por aquí?")
     phones = [{'label': 'Fijo', 'tel': x['fijo']}] if x.get('fijo') else []
     rows.append({'name': x['name'], 'category': x['category'], 'district': x['district'], 'web': x['web'], 'problem': x['problem'], 'need': x['need'],
-                 'wa': x['wa'], 'phones': phones, 'rating': x['rating'], 'reviews': x['reviews'], 'maps': x.get('maps') or '', 'source': f"Google Maps {fecha} ({r}★, {x['reviews']} reseñas)", 'msg': msg[:600], '_plazo': msg_plazo(x, nom, r, quien)[:600],
+                 'wa': x['wa'], 'phones': phones, 'rating': x['rating'], 'reviews': x['reviews'], 'maps': x.get('maps') or '', 'address': x.get('address') or '', 'source': f"Google Maps {fecha} ({r}★, {x['reviews']} reseñas)", 'msg': msg[:600], '_plazo': msg_plazo(x, nom, r, quien)[:600],
                  '_score': (zona(x), 0 if not x['web'] else 1, ORDEN.index(x['category']) if x['category'] in ORDEN else 9, -x['reviews'])})
 rows.sort(key=lambda r: r['_score'])
 for i, r in enumerate(rows):
