@@ -220,7 +220,7 @@ function factsBox(f) {
   const stars = f.rating != null ? `${String(f.rating).replace('.', ',')} de 5` : null;
   const rev = f.reviews != null ? `${f.reviews} ${f.reviews === 1 ? 'reseña' : 'reseñas'}` : null;
   return h('dl', { class: 'facts' },
-    ...row('Dónde está', f.address || f.district || none('Sin dato'), !f.address && f.district ? none('(según la búsqueda, confírmalo en Maps)') : '', f.address && f.district && !f.address.includes(f.district) ? `, ${f.district}` : '', f.topZone ? h('span', { class: 'chip new' }, 'Zona prioritaria') : '',
+    ...row('Dónde está', f.address || f.district || none('Sin dato'), f.district && !(f.address || '').includes(f.district) ? none(`(${f.address ? f.district + ' ' : ''}según la búsqueda, confírmalo en Maps)`) : '', f.topZone ? h('span', { class: 'chip new' }, 'Zona prioritaria') : '',
       h('a', { href: f.maps, target: '_blank', rel: 'noopener' }, f.mapsExact ? 'Ver en Google Maps' : 'Buscar en Google Maps')),
     ...row('Rubro', f.category || none('Sin dato')),
     ...row('En Google', stars || rev ? [stars, rev].filter(Boolean).join(' · ') : none('Sin dato: míralo en Maps')),
