@@ -28,7 +28,7 @@ Una página clara con sus tratamientos y un botón para pedir cita le ahorra tie
 
 Mire el ejemplo para clínicas dentales 👉 link en la bio
 
-Desde S/ 89 al mes, con dominio y mantenimiento incluidos.
+Landing normal S/ 500. Landing premium S/ 800.
 
 #dentista #clinicadental #lima #odontologia #paginaweb
 
@@ -72,6 +72,6 @@ La gente busca "técnico de lavadoras cerca" desde el celular y llama al primero
 
 Así se vería su página 👉 link en la bio
 
-Desde S/ 89 al mes o S/ 300 en un solo pago.
+Landing normal S/ 500. Landing premium S/ 800.
 
 #serviciotecnico #lineablanca #lima #emprendedoresperu #paginaweb

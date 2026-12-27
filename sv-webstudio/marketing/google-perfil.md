@@ -20,8 +20,8 @@ Hacemos páginas web para negocios de Lima: casas de reposo, clínicas dentales,
 
 | Servicio | Descripción | Precio |
 |---|---|---|
-| Página web Landing | Una página con todo lo esencial de su negocio y botón de WhatsApp. Lista en 48 horas. | Desde S/ 89 al mes o S/ 300 |
-| Página web Premium | Web con textos escritos para vender, galería y secciones según su rubro. 7 a 10 días. | Desde S/ 99 al mes o S/ 500 |
+| Página web Landing | Una página con todo lo esencial de su negocio y botón de WhatsApp. Lista en 48 horas. | S/ 500 |
+| Página web Premium | Web con textos escritos para vender, galería y secciones según su rubro. 7 a 10 días. | S/ 800 |
 | Muestra gratis | Le mostramos cómo se vería su página antes de pagar. | Gratis |
 | Mantenimiento | Cambios de textos, fotos, precios u horarios. | S/ 60 al mes |
 

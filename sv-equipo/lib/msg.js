@@ -1,4 +1,5 @@
 // Mensajes y guiones. {closer} se reemplaza por el primer nombre de quien envía.
+import { factsOf } from './facts.js';
 import { firstName } from './auth.js';
 
 const lower = (s) => (s ? s.charAt(0).toLowerCase() + s.slice(1) : '');
@@ -159,10 +160,29 @@ export function waLink(p, userName) {
 }
 
 // Guion de llamada: 4 pasos principales (main) y respuestas rápidas.
+// Precios de las webs nuevas y cuál recomendar según el negocio. Lo demás lo negocia Franco.
+export const PLANS = {
+  normal: { name: 'landing normal', price: 500 },
+  premium: { name: 'landing premium', price: 800 },
+};
+const PREMIUM_BY_CATEGORY = [
+  [/reposo|geri[aá]tric|adulto mayor/i, 'las familias comparan varias casas y quieren ver los ambientes, los cuidados y respuestas a sus dudas antes de llamar'],
+  [/dental|dentista|odont|ortodon/i, 'conviene explicar cada tratamiento y que el paciente pueda pedir su cita desde la página'],
+  [/cl[ií]nica|centro m[eé]dico|veterinari|est[eé]tica|spa\b/i, 'tiene varios servicios y conviene explicar cada uno y que el cliente pueda pedir su cita desde la página'],
+];
+export function planOf(p) {
+  const text = `${p.category || ''} ${p.name || ''}`;
+  const hit = PREMIUM_BY_CATEGORY.find(([re]) => re.test(text));
+  if (hit) return { ...PLANS.premium, why: hit[1] };
+  if (Number(factsOf(p).reviews) >= 100) return { ...PLANS.premium, why: 'ya tiene muchos clientes y conviene mostrar mejor sus servicios y responder sus dudas en la misma página' };
+  return { ...PLANS.normal, why: 'reúne en una sola página sus servicios, sus fotos, su ubicación y su WhatsApp, que es lo que su cliente necesita para escribirle' };
+}
+
 export function callScript(p, userName) {
   const closer = firstName(userName);
   if (p.call_script) return [{ t: 'Guion', s: fill(p.call_script, p, closer), main: true }];
   const issue = issueOf(p);
+  const plan = planOf(p);
   const nueva = isNew(p, issue);
   const problema = lower(p.problem || (nueva ? 'no tiene una página web propia' : 'tiene algunos detalles que hacen perder clientes'));
 
@@ -197,9 +217,9 @@ export function callScript(p, userName) {
     ...steps,
     { t: 'Si dice que sí', s: '¡Perfecto! Anoto el número y el nombre, y se la enviamos hoy o mañana. → Marca «Interesado» y escribe en la nota el WhatsApp, el nombre de la persona y lo que te dijo.' },
     { t: 'Si contesta recepción o caja', s: 'Gracias. Es sobre la página web del negocio y quisiera explicárselo directamente al dueño o encargado. ¿Me lo puede pasar, o me dice su nombre y a qué hora lo encuentro? → En «¿Quién contestó?» elige «Recepción o caja», anota el nombre y la hora en la nota y marca «No contestó» para volver a llamar otro día.' },
-    { t: 'Si pregunta el precio', s: nueva
-      ? 'La página web cuesta entre S/ 500 y S/ 800, según lo que necesite su negocio. Se paga 50% para empezar y 50% cuando la página está publicada y usted la aprobó. Tiene garantía: si no le entregamos lo acordado, le devolvemos el 100%. Por eso primero le mandamos el diseño de prueba gratis, para que vea si le gusta.'
-      : 'Un arreglo depende de lo que haya que corregir; el monto exacto se lo damos junto con la versión de prueba. Una web nueva cuesta entre S/ 500 y S/ 800, según lo que necesite su negocio. Se paga 50% para empezar y 50% cuando la página está publicada y usted la aprobó. Tiene garantía: si no le entregamos lo acordado, le devolvemos el 100%. Por eso primero le mandamos la versión de prueba gratis.' },
+    { t: `Si pregunta el precio (recomienda la ${plan.name}, S/ ${plan.price})`, s: nueva
+      ? `Tenemos dos opciones: la landing normal, a S/ ${PLANS.normal.price}, y la landing premium, a S/ ${PLANS.premium.price}. Para ${p.name} le recomiendo la ${plan.name}, porque ${plan.why}. Primero le mandamos el diseño de prueba gratis, para que vea si le gusta. Si le interesa, Franco le escribe por WhatsApp y ve con usted los detalles y la forma de pago.`
+      : `Un arreglo depende de lo que haya que corregir, y el monto se lo damos junto con la versión de prueba. Si prefiere una web nueva, tenemos la landing normal, a S/ ${PLANS.normal.price}, y la landing premium, a S/ ${PLANS.premium.price}. Para ${p.name} le recomiendo la ${plan.name}, porque ${plan.why}. Si le interesa, Franco le escribe por WhatsApp y ve con usted los detalles y la forma de pago.` },
     { t: 'Si pregunta quiénes son', s: 'Somos SV WebStudio, un estudio de diseño web de Lima que trabaja con negocios pequeños y medianos. Puede ver nuestros trabajos en sv-web-studio.vercel.app. Su número lo encontramos en su web o en Páginas Amarillas.' },
     { t: 'Si ya tiene quien le hace la web', s: 'Perfecto. Entonces le recomiendo comentarle este detalle a esa persona, porque le está haciendo perder clientes. Si en algún momento necesita apoyo, con gusto le dejo nuestro WhatsApp.' },
     { t: 'Si no tiene tiempo o pide que le escriban', s: 'Claro, no le quito más tiempo. ¿Le envío por WhatsApp lo que encontramos y la muestra para que la vea cuando pueda? ¿A qué número?' },

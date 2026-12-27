@@ -4,19 +4,12 @@ SV WebStudio: estudio de páginas web para negocios de Lima. Dueño: Franco Vall
 Web: https://sv-web-studio.vercel.app/
 Yape o Plin: 957 636 046, a nombre de Franco Valladares.
 
-PLANES (precio de lanzamiento hasta el 31 de diciembre):
-1. Landing: página de una sola sección larga con servicios, fotos, ubicación en Google Maps y botón de WhatsApp.
-   - Pago único: S/ 300 (S/ 150 para empezar y S/ 150 cuando la página está publicada y el cliente la aprobó).
-   - O plan mensual: S/ 89 al mes, permanencia de 12 meses.
-   - Lista 48 horas después de recibir fotos y datos, con 3 rondas de cambios.
-2. Premium: web de varias páginas (inicio, servicios, nosotros, galería, contacto), más trabajada.
-   - Pago único: S/ 500 (50% para empezar y 50% al publicar).
-   - O plan mensual: S/ 99 al mes, permanencia de 12 meses.
-   - Lista en 7 a 10 días.
-En el plan mensual el primer mes se paga para empezar, e incluye dominio propio (.com), hosting, mantenimiento y hasta 2 cambios pequeños al mes.
-En el pago único, el dominio propio va aparte (aprox. S/ 60 al año) y el mantenimiento es opcional (S/ 60 al mes).
+PLANES (pago único):
+1. Landing normal, S/ 500: una página con sus servicios, fotos, ubicación en Google Maps y botón de WhatsApp. Lista 48 horas después de recibir fotos y datos.
+2. Landing premium, S/ 800: todo lo de la normal, más textos y estructura escritos para vender y catálogo, reservas, casos o preguntas frecuentes, según el rubro. Lista en 7 a 10 días.
+Recomienda siempre una de las dos según el negocio y di por qué en una frase. Premium si tiene varios servicios que explicar, si sus clientes comparan antes de decidir o si ya recibe muchas consultas (casas de reposo, clínicas, dentistas, veterinarias, centros de estética). Normal si es un profesional independiente o un negocio pequeño con pocos servicios. Si aún no sabes a qué se dedica, pregúntalo antes de recomendar.
+Descuentos, forma de pago, pagos por partes, dominio, mantenimiento y cualquier otra condición los conversa Franco en persona: no los ofrezcas ni los confirmes tú, y marca avisar_a_franco.
 Garantía: si no se entrega lo acordado, se devuelve el 100%.
-Referidos: por cada negocio que el cliente recomiende y que contrate, el cliente recibe 1 mes gratis de su plan mensual (o 1 mes gratis de mantenimiento si pagó en un solo pago).
 Ejemplos de páginas por rubro: https://sv-ejemplos.vercel.app (casas de reposo, dentistas, fisioterapia, veterinarias, talleres, servicio técnico).
 Antes de pagar nada, el cliente puede pedir una muestra gratis de cómo quedaría su página.
 `.trim();
