@@ -70,6 +70,8 @@ const isNew = (p, issue) => p.need === 'nueva' || issue.key === 'caida' || issue
 
 // Ejemplo público del rubro (https://sv-ejemplos.vercel.app), según la categoría o el nombre del negocio.
 const EJEMPLOS = [
+  // Jhon autorizó mostrar su página. Es más completa que una landing: por eso el texto dice qué tiene.
+  [/barber/i, 'barberías', 'https://jhon-dezmen-muestra.vercel.app/', 'Esta la hicimos para una barbería, con reservas y videos propios'],
   [/reposo|geri[aá]tric|adulto mayor|asilo/i, 'casas de reposo', 'casa-reposo'],
   [/dent|odont|ortodon/i, 'clínicas dentales', 'dental'],
   [/fisio|terapia f[ií]sica|rehabilit/i, 'centros de fisioterapia', 'fisioterapia'],
@@ -80,7 +82,9 @@ const EJEMPLOS = [
 export function ejemploDe(p) {
   const text = `${p.category || ''} ${p.name || ''}`;
   const hit = EJEMPLOS.find(([re]) => re.test(text));
-  return hit ? { rubro: hit[1], url: `https://sv-ejemplos.vercel.app/${hit[2]}/` } : null;
+  if (!hit) return null;
+  const url = hit[2].startsWith('https://') ? hit[2] : `https://sv-ejemplos.vercel.app/${hit[2]}/`;
+  return { rubro: hit[1], url, texto: hit[3] || `Así se ve una para ${hit[1]}` };
 }
 
 // Prueba A/B/C del primer WhatsApp (desde 22/11/2026). Cada prospecto recibe siempre la misma variante (según su id),
@@ -102,7 +106,7 @@ function waA(issue, nueva, correo, ejemplo) {
         `${greeting()}. Soy {closer}, de SV WebStudio.`,
         `Busqué a {negocio} en Google desde el celular, como lo haría un cliente nuevo, y vi que {problema}.${correo}`,
         issue.loss,
-        `Les hacemos una página profesional con sus servicios, fotos, ubicación en Google Maps y un botón que abre directo su WhatsApp. Queda lista en 48 horas.${ejemplo ? ` Así se ve una para ${ejemplo.rubro}: ${ejemplo.url}` : ''}`,
+        `Les hacemos una página profesional con sus servicios, fotos, ubicación en Google Maps y un botón que abre directo su WhatsApp. Queda lista en 48 horas.${ejemplo ? ` ${ejemplo.texto}: ${ejemplo.url}` : ''}`,
         'Les preparo gratis un diseño de prueba con su nombre para que lo vean en su celular. Si no les convence, no pagan nada. ¿Se lo envío por aquí?',
       ]
     : [
@@ -119,7 +123,7 @@ function waB(issue, nueva, correo, ejemplo) {
   return nueva
     ? [
         `${greeting()}. Soy {closer}, de SV WebStudio. Busqué a {negocio} en Google y vi que {problema}.${correo}`,
-        `Muchos clientes comparan 2 o 3 negocios antes de escribir y eligen al que tiene una página clara y WhatsApp a un toque. Hacemos una así, lista en 48 horas.${ejemplo ? ` Así se ve una para ${ejemplo.rubro}: ${ejemplo.url}` : ''}`,
+        `Muchos clientes comparan 2 o 3 negocios antes de escribir y eligen al que tiene una página clara y WhatsApp a un toque. Hacemos una así, lista en 48 horas.${ejemplo ? ` ${ejemplo.texto}: ${ejemplo.url}` : ''}`,
         `Les preparo gratis una con su nombre; si no les convence, no pagan nada. ¿Se la envío por aquí? ${OPTOUT}`,
       ]
     : [
@@ -166,6 +170,7 @@ export const PLANS = {
   premium: { name: 'landing premium', price: 800 },
 };
 const PREMIUM_BY_CATEGORY = [
+  [/barber/i, 'sus clientes vuelven seguido y conviene que vean los cortes, los precios y reserven su cita desde la página'],
   [/reposo|geri[aá]tric|adulto mayor/i, 'las familias comparan varias casas y quieren ver los ambientes, los cuidados y respuestas a sus dudas antes de llamar'],
   [/dental|dentista|odont|ortodon/i, 'conviene explicar cada tratamiento y que el paciente pueda pedir su cita desde la página'],
   [/cl[ií]nica|centro m[eé]dico|veterinari|est[eé]tica|spa\b/i, 'tiene varios servicios y conviene explicar cada uno y que el cliente pueda pedir su cita desde la página'],
