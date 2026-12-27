@@ -36,6 +36,7 @@ for n in json.load(open(status)).get('names', []):
 EXCL = re.compile(r'dezmen|yeison|canitas|virgen del carmen|roxste|art ?& ?glass', re.I)
 CHAINS = re.compile(r'multident|dentavida|sanna|auna|clinica internacional|ricardo palma|san pablo|javier prado|oncosalud|vitalia|cuidado de la salud|essalud|minsa|hospital|policlinico municipal|municipal|ciam|centro de salud|puesto de salud|^casa del adulto mayor$|smile ?care|orthoplus|hermanitas|desamparados|parroquia|beneficencia|congregaci|solidari|centro integral de atenci|gratuit|munivet|\bmuni ', re.I)
 SOCIAL = re.compile(r'facebook|instagram|tiktok|linktr|wa\.me|wa\.link|bit\.ly|beacons|taplink|whatsapp|gurugo|paginasamarillas|doctoralia|google\.com|business\.site|youtube', re.I)
+RESERVAS = re.compile(r'agendapro|booksy|fresha|treatwell|setmore|calendly|reservo\.|simplybook', re.I)
 RUBRO = [(r'barber', 'barbería'), (r'reposo|geri|adulto mayor|ancian', 'casas de reposo'), (r'pod[oó]log', 'podología'), (r'fisio|terapia f[ií]sica|rehabilit', 'fisioterapia'),
          (r'dental|dentista|odont|ortodon', 'clínica dental'), (r'lenguaje', 'terapia de lenguaje'), (r'psic', 'psicología'), (r'veterin', 'veterinaria'), (r'est[eé]tic|spa', 'centro de estética')]
 rows = [x for f in ins for x in json.load(open(f))]
@@ -49,6 +50,7 @@ for x in rows:
     # En barberías, 40 reseñas o más: señal de clientela fija y de que pueden pagar (Franco, 27/12/2026).
     min_rev = {'casas de reposo': 3, 'barbería': 40}.get(rubro, 5)
     if x['reviews'] < min_rev or (x['rating'] and x['rating'] < 4.0): continue
+    if rubro == 'barbería' and RESERVAS.search(x['web'] or ''): continue  # ya reciben reservas en línea: el caso que contamos no les sirve
     web = '' if (not x['web'] or SOCIAL.search(x['web'])) else x['web']
     if web and dom[re.sub(r'^https?://(www\.)?', '', web).split('/')[0]] >= 3: continue  # cadena con varias sedes
     district = re.sub(r'^(?:barber[ií]a|barber shop|barbershop|casa de reposo|centro geri[aá]trico|cl[ií]nica dental|consultorio dental|dentista|ortodoncia|fisioterapia|terapia f[ií]sica|pod[oó]logo|podolog[ií]a|terapia de lenguaje|psic[oó]logo infantil|psic[oó]logo|veterinaria|centro de est[eé]tica)\s+', '', q, flags=re.I)

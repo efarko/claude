@@ -67,7 +67,8 @@ for x in d:
 rows.sort(key=lambda r: r['_score'])
 for i, r in enumerate(rows):
     r.pop('_score'); plazo = r.pop('_plazo')
-    if i % 3 != 2: r['msg'] = plazo  # 2 de cada 3 con «número + plazo»; el resto con el mensaje de antes, para comparar respuestas
+    if r['category'] == 'barbería': r['msg'] = ''  # SV Equipo arma el suyo con el caso de Jhon Dezmen
+    elif i % 3 != 2: r['msg'] = plazo  # 2 de cada 3 con «número + plazo»; el resto con el mensaje de antes, para comparar respuestas
 json.dump(rows, open(dst, 'w'), ensure_ascii=False, indent=1)
 here = os.path.dirname(os.path.abspath(__file__))
 with open(os.path.join(here, 'exportados.txt'), 'a', encoding='utf-8') as f:
