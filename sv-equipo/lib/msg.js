@@ -70,8 +70,6 @@ const isNew = (p, issue) => p.need === 'nueva' || issue.key === 'caida' || issue
 
 // Ejemplo público del rubro (https://sv-ejemplos.vercel.app), según la categoría o el nombre del negocio.
 const EJEMPLOS = [
-  // Jhon autorizó mostrar su página. Es más completa que una landing: por eso el texto dice qué tiene.
-  [/barber/i, 'barberías', 'https://jhon-dezmen-muestra.vercel.app/', 'Esta la hicimos para una barbería, con reservas y videos propios'],
   [/reposo|geri[aá]tric|adulto mayor|asilo/i, 'casas de reposo', 'casa-reposo'],
   [/dent|odont|ortodon/i, 'clínicas dentales', 'dental'],
   [/fisio|terapia f[ií]sica|rehabilit/i, 'centros de fisioterapia', 'fisioterapia'],
@@ -83,8 +81,7 @@ export function ejemploDe(p) {
   const text = `${p.category || ''} ${p.name || ''}`;
   const hit = EJEMPLOS.find(([re]) => re.test(text));
   if (!hit) return null;
-  const url = hit[2].startsWith('https://') ? hit[2] : `https://sv-ejemplos.vercel.app/${hit[2]}/`;
-  return { rubro: hit[1], url, texto: hit[3] || `Así se ve una para ${hit[1]}` };
+  return { url: `https://sv-ejemplos.vercel.app/${hit[2]}/`, texto: `Así se ve una para ${hit[1]}` };
 }
 
 // Prueba A/B/C del primer WhatsApp (desde 22/11/2026). Cada prospecto recibe siempre la misma variante (según su id),
@@ -146,6 +143,34 @@ function waC(nueva, correo) {
       ];
 }
 
+// Barberías (Franco, 27/12/2026): no se ofrece demo; se cuenta el caso de Jhon Dezmen, que autorizó mostrar su página.
+const isBarber = (p) => /barber/i.test(`${p.category || ''} ${p.name || ''}`);
+const CASO = {
+  url: 'https://jhon-dezmen-muestra.vercel.app/',
+  antes: 'Sus clientes querían reservar en línea y no podían: tenían que ir hasta la barbería para separar su cita y saber los precios, y no sabían qué productos vendía.',
+  ahora: 'Ahora eligen su corte, su barbero y su hora desde el celular, y ven los precios y los productos en la misma página. Jhon tiene sus reservas ordenadas en un solo lugar, para atender mejor y cobrar lo que vale su trabajo.',
+};
+function waBarber(v, nueva, correo) {
+  const hallazgo = `${nueva ? 'Busqué a {negocio} en Google' : 'Entré a la web de {negocio} desde el celular'} y vi que {problema}.${correo}`;
+  if (v === 'C') return [
+    `${greeting()}, soy {closer} de SV WebStudio. ${hallazgo}`,
+    `Hicimos la página de Jhon Dezmen Barber Company, donde sus clientes ya reservan y ven precios y productos sin tener que ir: ${CASO.url}`,
+    '¿Hablo con el dueño? ¿Cómo separan su cita hoy sus clientes?',
+  ];
+  if (v === 'B') return [
+    `${greeting()}. Soy {closer}, de SV WebStudio. ${hallazgo}`,
+    `A Jhon Dezmen Barber Company le pasaba esto: sus clientes tenían que ir hasta la barbería para reservar y saber los precios. Le hicimos esta página, donde reservan solos y ven precios y productos: ${CASO.url}`,
+    `¿Le gustaría algo así para {negocio}? ${OPTOUT}`,
+  ];
+  return [
+    `${greeting()}. Soy {closer}, de SV WebStudio. ${hallazgo}`,
+    `Le cuento un caso parecido, el de Jhon Dezmen Barber Company. ${CASO.antes}`,
+    `Le hicimos esta página: ${CASO.url}`,
+    CASO.ahora,
+    '¿Le gustaría que {negocio} reciba reservas así? Si me dice que sí, le explico cómo sería para ustedes.',
+  ];
+}
+
 // Solo los prospectos con muestra publicada usan su mensaje propio (wa_msg); el resto usa la variante que le toca.
 export function waMessage(p, userName) {
   const closer = firstName(userName);
@@ -153,8 +178,9 @@ export function waMessage(p, userName) {
   const issue = issueOf(p);
   const correo = /correo/i.test(p.source || '') ? ' Hace unos días les escribí a su correo sobre esto.' : '';
   const nueva = isNew(p, issue);
-  const ejemplo = ejemploDe(p);
   const v = variantOf(p);
+  if (isBarber(p)) return fill(waBarber(v, nueva, correo).join('\n\n'), p, closer);
+  const ejemplo = ejemploDe(p);
   const lines = v === 'B' ? waB(issue, nueva, correo, ejemplo) : v === 'C' ? waC(nueva, correo) : waA(issue, nueva, correo, ejemplo);
   return fill(lines.join('\n\n'), p, closer);
 }
@@ -191,6 +217,8 @@ export function callScript(p, userName) {
   const nueva = isNew(p, issue);
   const problema = lower(p.problem || (nueva ? 'no tiene una página web propia' : 'tiene algunos detalles que hacen perder clientes'));
 
+  const barber = isBarber(p);
+
   const boss = (p.phones || []).find((x) => x.who === 'owner' && x.who_name) || (p.phones || []).find((x) => x.who === 'manager' && x.who_name);
 
   const steps = [
@@ -205,14 +233,18 @@ export function callScript(p, userName) {
         : `Le llamo porque revisamos su página web desde un celular, como lo haría un cliente, y encontramos un problema: ${problema}. ${issue.why}`,
     },
     {
-      t: '3. Di qué hacemos',
-      s: nueva
+      t: barber ? '3. Cuenta el caso de Jhon Dezmen' : '3. Di qué hacemos',
+      s: barber
+        ? `Le cuento un caso parecido: Jhon Dezmen Barber Company. ${CASO.antes} Le hicimos su página web. ${CASO.ahora} Eso mismo podemos hacer para ${p.name}.`
+        : nueva
         ? `Nosotros le hacemos una página web profesional a ${p.name}: una página clara con sus servicios, fotos, su ubicación en Google Maps y un botón que abre directo su WhatsApp. Se ve bien en cualquier celular y queda lista en 48 horas.`
         : `${issue.fix || FALLBACK.fix} Normalmente queda listo en 1 a 3 días.`,
     },
     {
-      t: '4. Propón la muestra gratis y cierra',
-      s: nueva
+      t: barber ? '4. Ofrece enviarle la página de Jhon y cierra' : '4. Propón la muestra gratis y cierra',
+      s: barber
+        ? '¿Cómo separan su cita hoy sus clientes? Le envío por WhatsApp la página de Jhon Dezmen para que la abra en su celular y pruebe cómo se reserva. Si le gusta, Franco conversa con usted cómo sería la suya. ¿A qué número de WhatsApp se la envío y a nombre de quién?'
+        : nueva
         ? 'Para que vea cómo quedaría antes de decidir nada, le preparamos gratis un diseño de prueba de su página, con su nombre y sus servicios. Se lo enviamos por WhatsApp como un link: lo abre en su celular y ve exactamente cómo se vería. Si le gusta, conversamos; si no, no paga nada. ¿A qué número de WhatsApp se lo envío y a nombre de quién?'
         : 'Para que vea el cambio antes de decidir nada, le preparamos gratis una versión de prueba de su web ya corregida. Se la enviamos por WhatsApp como un link para que la abra en su celular y compare con la actual. Si le gusta, conversamos; si no, no paga nada. ¿A qué número de WhatsApp se la envío y a nombre de quién?',
     },
@@ -220,14 +252,14 @@ export function callScript(p, userName) {
 
   return [
     ...steps,
-    { t: 'Si dice que sí', s: '¡Perfecto! Anoto el número y el nombre, y se la enviamos hoy o mañana. → Marca «Interesado» y escribe en la nota el WhatsApp, el nombre de la persona y lo que te dijo.' },
+    { t: 'Si dice que sí', s: '¡Perfecto! Anoto el número y el nombre, y se la enviamos hoy o mañana.' + (barber ? ' → Envíale jhon-dezmen-muestra.vercel.app.' : '') + ' → Marca «Interesado» y escribe en la nota el WhatsApp, el nombre de la persona y lo que te dijo.' },
     { t: 'Si contesta recepción o caja', s: 'Gracias. Es sobre la página web del negocio y quisiera explicárselo directamente al dueño o encargado. ¿Me lo puede pasar, o me dice su nombre y a qué hora lo encuentro? → En «¿Quién contestó?» elige «Recepción o caja», anota el nombre y la hora en la nota y marca «No contestó» para volver a llamar otro día.' },
     { t: `Si pregunta el precio (recomienda la ${plan.name}, S/ ${plan.price})`, s: nueva
-      ? `Tenemos dos opciones: la landing normal, a S/ ${PLANS.normal.price}, y la landing premium, a S/ ${PLANS.premium.price}. Para ${p.name} le recomiendo la ${plan.name}, porque ${plan.why}. Primero le mandamos el diseño de prueba gratis, para que vea si le gusta. Si le interesa, Franco le escribe por WhatsApp y ve con usted los detalles y la forma de pago.`
-      : `Un arreglo depende de lo que haya que corregir, y el monto se lo damos junto con la versión de prueba. Si prefiere una web nueva, tenemos la landing normal, a S/ ${PLANS.normal.price}, y la landing premium, a S/ ${PLANS.premium.price}. Para ${p.name} le recomiendo la ${plan.name}, porque ${plan.why}. Si le interesa, Franco le escribe por WhatsApp y ve con usted los detalles y la forma de pago.` },
+      ? `Tenemos dos opciones: la landing normal, a S/ ${PLANS.normal.price}, y la landing premium, a S/ ${PLANS.premium.price}. Para ${p.name} le recomiendo la ${plan.name}, porque ${plan.why}.${barber ? '' : ' Primero le mandamos el diseño de prueba gratis, para que vea si le gusta.'} Si le interesa, Franco le escribe por WhatsApp y ve con usted los detalles y la forma de pago.`
+      : `Un arreglo depende de lo que haya que corregir, y el monto se lo ${barber ? 'confirma Franco' : 'damos junto con la versión de prueba'}. Si prefiere una web nueva, tenemos la landing normal, a S/ ${PLANS.normal.price}, y la landing premium, a S/ ${PLANS.premium.price}. Para ${p.name} le recomiendo la ${plan.name}, porque ${plan.why}. Si le interesa, Franco le escribe por WhatsApp y ve con usted los detalles y la forma de pago.` },
     { t: 'Si pregunta quiénes son', s: 'Somos SV WebStudio, un estudio de diseño web de Lima que trabaja con negocios pequeños y medianos. Puede ver nuestros trabajos en sv-web-studio.vercel.app. Su número lo encontramos en su web o en Páginas Amarillas.' },
     { t: 'Si ya tiene quien le hace la web', s: 'Perfecto. Entonces le recomiendo comentarle este detalle a esa persona, porque le está haciendo perder clientes. Si en algún momento necesita apoyo, con gusto le dejo nuestro WhatsApp.' },
-    { t: 'Si no tiene tiempo o pide que le escriban', s: 'Claro, no le quito más tiempo. ¿Le envío por WhatsApp lo que encontramos y la muestra para que la vea cuando pueda? ¿A qué número?' },
+    { t: 'Si no tiene tiempo o pide que le escriban', s: `Claro, no le quito más tiempo. ¿Le envío por WhatsApp lo que encontramos y ${barber ? 'la página de Jhon Dezmen' : 'la muestra'} para que la vea cuando pueda? ¿A qué número?` },
     { t: 'Si no le interesa', s: 'Entiendo, muchas gracias por su tiempo. Que tenga un buen día. → Marca «No interesado».' },
   ];
 }
