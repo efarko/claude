@@ -35,6 +35,16 @@ function showTel(d) {
   return `(0${d.slice(2, 4)}) ${d.slice(4)}`;
 }
 
+const num = (v, min, max) => {
+  const n = v === null || v === undefined || v === '' ? NaN : Number(String(v).replace(',', '.'));
+  return n >= min && n <= max ? n : null;
+};
+const int = (v, min, max) => { const n = num(v, min, max); return n === null ? null : Math.round(n); };
+const mapsUrl = (v) => {
+  const s = str(v, 1000);
+  return s && /^https:\/\/(www\.google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.app\.goo\.gl)\//.test(s) ? s : null;
+};
+
 export function normalize(raw) {
   const name = str(raw.name ?? raw.nombre, 120);
   if (!name) return { error: 'sin nombre' };
@@ -68,6 +78,11 @@ export function normalize(raw) {
       wa_state: wa ? 'pool' : 'none',
       call_state: phones.length ? 'pool' : 'none',
       source: str(raw.source, 60),
+      rating: num(raw.rating, 1, 5),
+      reviews: int(raw.reviews ?? raw['reseñas'], 0, 1000000),
+      address: str(raw.address ?? raw.direccion, 160),
+      since_year: int(raw.since ?? raw.desde, 1850, new Date().getFullYear()),
+      maps_url: mapsUrl(raw.maps),
       demo_url: demo && /^https:\/\/[^\s]+$/.test(demo) ? demo : null,
     },
   };
@@ -90,7 +105,7 @@ export async function importItems(items, extra = {}) {
   for (let i = 0; i < rows.length; i += 200) {
     const chunk = rows.slice(i, i + 200).map((r) => ({ ...r, phones: JSON.stringify(r.phones) }));
     const res = await sql`insert into prospects ${sql(chunk, 'name', 'name_key', 'category', 'district', 'web', 'problem', 'need', 'priority',
-      'wa_phone', 'wa_msg', 'phones', 'call_script', 'wa_state', 'call_state', 'source', 'demo_url', 'reserved_for')} on conflict do nothing returning id`;
+      'wa_phone', 'wa_msg', 'phones', 'call_script', 'wa_state', 'call_state', 'source', 'demo_url', 'rating', 'reviews', 'address', 'since_year', 'maps_url', 'reserved_for')} on conflict do nothing returning id`;
     added += res.length;
   }
   // phones llega como texto: lo convierto a jsonb real.

@@ -3,6 +3,7 @@ import { handler, fail, baseUrl } from '../lib/http.js';
 import { currentUser } from '../lib/auth.js';
 import { prepareDay, moreCalls, callableCount, MAX_NO_ANSWER } from '../lib/assign.js';
 import { waLink, waMessage, callScript, showPhone, variantOf } from '../lib/msg.js';
+import { factsOf, markWho, sortPhones, WHO } from '../lib/facts.js';
 import { sendMail, ownerEmails } from '../lib/mail.js';
 
 const RESULTS = { interested: 'Interesado', not_interested: 'No interesado', no_answer: 'No contestó' };
@@ -39,7 +40,7 @@ export default handler({
       const wa = u.can_wa ? await sql`
         select id, name, problem, need, wa_phone, wa_msg, wa_state, wa_result, demo_url, source from prospects
          where wa_user = ${u.id} and wa_day = ${day} and wa_result is distinct from 'already'
-         order by (wa_state = 'done'), (demo_url is not null) desc, priority desc, id` : [];
+         order by (wa_state = 'done'), (demo_url is not null) desc, zone_rank desc, priority desc, id` : [];
 
       let calls = null;
       if (u.can_calls) {
@@ -58,7 +59,7 @@ export default handler({
           total: last || 0,
           current: cur && {
             id: cur.id, name: cur.name, problem: cur.problem, need: cur.need, attempts: cur.call_attempts,
-            phones: cur.phones, dialed: !!cur.call_dialed_at, script: callScript(cur, u.name),
+            phones: sortPhones(cur.phones), facts: factsOf(cur), note: cur.note, dialed: !!cur.call_dialed_at, script: callScript(cur, u.name),
             hasWa: !!cur.wa_phone, waDone: cur.wa_state === 'done',
           },
           done: done.map((d) => ({ ...d, label: RESULTS[d.result] || d.result })),
@@ -163,6 +164,12 @@ export default handler({
       if (!cur || cur.id !== id) fail(409, 'Ese no es tu número actual. Recarga la página.');
       if (!cur.call_dialed_at) fail(409, 'Primero toca «Llamar».');
       const day = today();
+      let phones = cur.phones;
+      if (body.who) {
+        if (!Object.hasOwn(WHO, body.who)) fail(400, 'Elige quién contestó.');
+        phones = markWho(cur.phones, body.tel, body.who, String(body.who_name ?? '').trim().slice(0, 60), day);
+        if (!phones) fail(400, 'Ese número no es de este negocio.');
+      }
       const attempts = cur.call_attempts + 1;
 
       let p;
@@ -170,11 +177,11 @@ export default handler({
         // Vuelve al pool y se repite otro día.
         [p] = await sql`update prospects set call_state = 'pool', call_user = null, call_day = null, call_seq = null,
                  call_dialed_at = null, call_attempts = ${attempts}, call_next = ${addDays(day, 1)}, call_result = 'no_answer',
-                 call_at = now(), note = coalesce(${note}, note)
+                 call_at = now(), note = coalesce(${note}, note), phones = ${sql.json(phones)}
                where id = ${id} returning *`;
       } else {
         [p] = await sql`update prospects set call_state = 'done', call_seq = null, call_attempts = ${attempts},
-                 call_result = ${result}, call_at = now(), note = coalesce(${note}, note),
+                 call_result = ${result}, call_at = now(), note = coalesce(${note}, note), phones = ${sql.json(phones)},
                  interested_at = ${result === 'interested' ? new Date() : null},
                  interested_by = ${result === 'interested' ? u.id : null},
                  wa_state = case when wa_state = 'pool' then 'done' else wa_state end,

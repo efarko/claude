@@ -1,4 +1,6 @@
 // Esquema completo. Se aplica solo al arrancar (todo es "if not exists").
+import { ZONES_VERSION, ZONE_RANK_SQL } from './zones.js';
+
 export const SCHEMA = `
 create table if not exists meta (k text primary key, v text not null);
 
@@ -89,6 +91,20 @@ alter table prospects add column if not exists reserved_for int references users
 alter table prospects add column if not exists demo_url text;
 -- Prueba A/B/C del primer WhatsApp (22/11/2026): variante enviada. null = mensaje propio o enviado antes de la prueba.
 alter table prospects add column if not exists wa_variant text;
+-- Ficha del negocio para las llamadas (26/12/2026). Quién contesta cada número va dentro de phones.
+alter table prospects add column if not exists rating numeric(2,1);
+alter table prospects add column if not exists reviews int;
+alter table prospects add column if not exists address text;
+alter table prospects add column if not exists since_year int;
+alter table prospects add column if not exists maps_url text;
+-- Prioridad por zona: la calcula la base sola. Se rehace únicamente cuando cambia ZONES_VERSION.
+do $$ begin
+  if not exists (select 1 from meta where k = 'zones_version' and v = '${ZONES_VERSION}') then
+    alter table prospects drop column if exists zone_rank;
+    alter table prospects add column zone_rank int generated always as ${ZONE_RANK_SQL} stored;
+    insert into meta (k, v) values ('zones_version', '${ZONES_VERSION}') on conflict (k) do update set v = excluded.v;
+  end if;
+end $$;
 -- Una sola vez (26/10): el dueño hace 5 con muestra (fuera del tope) + 10 normales.
 do $$ begin
   if not exists (select 1 from meta where k = 'owner_wa_10') then

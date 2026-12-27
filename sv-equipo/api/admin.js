@@ -5,6 +5,7 @@ import { sendMail, ownerEmail } from '../lib/mail.js';
 import { poolCounts, releaseStale, LOW_POOL } from '../lib/assign.js';
 import { importItems } from '../lib/import.js';
 import { showPhone } from '../lib/msg.js';
+import { TOP_ZONES } from '../lib/zones.js';
 
 const owner = (req) => currentUser(req, { owner: true });
 const intId = (v) => { const n = Number(v); if (!Number.isInteger(n) || n <= 0) fail(400, 'Id no válido'); return n; };
@@ -224,7 +225,7 @@ export default handler({
             Authorization: `Bearer ${fireToken}`, 'anthropic-beta': 'experimental-cc-routine-2026-04-01',
             'anthropic-version': '2023-06-01', 'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ text: `cantidad=${amount}\nrubro=${notes || 'cualquiera'}\nquedan_whatsapp=${pool.wa}` }),
+          body: JSON.stringify({ text: `cantidad=${amount}\nrubro=${notes || 'cualquiera'} (si no se indica otro distrito, busca primero negocios sin web en ${TOP_ZONES.join(', ')})\nquedan_whatsapp=${pool.wa}` }),
         });
         if (!r.ok) {
           console.error('routine fire', r.status, (await r.text()).slice(0, 300));
@@ -239,7 +240,7 @@ export default handler({
       await sendMail({
         to: ownerEmail(),
         subject: `[SV Equipo] Pedido de prospectos: ${amount} nuevos`,
-        text: `Pedido desde el panel (${new Date().toLocaleString('es-PE', { timeZone: 'America/Lima' })}).\n\nQuedan: WhatsApp ${pool.wa} · llamadas ${pool.calls} (${pool.calls_later} para otro día).\nSe piden: ${amount} negocios nuevos de Lima con fallas en su web o sin web.${notes ? `\nIndicaciones: ${notes}` : ''}\n\nFormato: JSON para «Importar» del panel → [{"name","problem","need":"arreglo|nueva","wa":"9XXXXXXXX","phones":[{"label","tel"}],"category","district","web"}]\n\nYa están en el sistema (no repetir): ${names.map((n) => n.name).join(' · ')}\n`,
+        text: `Pedido desde el panel (${new Date().toLocaleString('es-PE', { timeZone: 'America/Lima' })}).\n\nQuedan: WhatsApp ${pool.wa} · llamadas ${pool.calls} (${pool.calls_later} para otro día).\nSe piden: ${amount} negocios nuevos de Lima con fallas en su web o sin web. Primero los que no tienen web en ${TOP_ZONES.join(', ')}, salvo que las indicaciones digan otro distrito.${notes ? `\nIndicaciones: ${notes}` : ''}\n\nFormato: JSON para «Importar» del panel → [{"name","problem","need":"arreglo|nueva","wa":"9XXXXXXXX","phones":[{"label","tel"}],"category","district","web","rating","reviews","address","since","maps"}]\n\nYa están en el sistema (no repetir): ${names.map((n) => n.name).join(' · ')}\n`,
       });
       await log(sql, { userId: me.id, kind: 'request_more', result: String(amount), ip });
       return { ok: true, mode: 'mail', amount };

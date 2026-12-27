@@ -243,3 +243,14 @@ td.n{text-align:right;font:500 14px var(--mono)}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:13px 18px;border-radius:999px;font-weight:500;font-size:15px;z-index:50;max-width:calc(100vw - 32px);box-shadow:var(--shadow);animation:toast .35s var(--ease)}
 @keyframes toast{from{opacity:0;transform:translate(-50%,10px)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0;padding:14px;border-radius:14px;background:var(--sunk);font-size:14px;line-height:1.45}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;overflow-wrap:anywhere;min-width:0}
+.facts a{color:var(--brand-ink);padding:2px 0}
+.phones{display:grid;gap:12px}
+.phone{display:grid;gap:6px}
+.who-line{margin:0;font-size:13px;color:var(--muted)}
+.who-line.ok{color:var(--accent-ink)}
+.who-line.warn{color:var(--warn)}
+.res.answered{min-height:44px;font-size:13px}
+.res.answered[aria-pressed=true]{border-color:var(--brand-ink);background:var(--brand-soft);color:var(--brand-ink)}

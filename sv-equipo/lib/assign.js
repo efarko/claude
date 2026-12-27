@@ -21,6 +21,7 @@ export async function releaseStale(tx, day) {
 export async function poolCounts(db, day = today()) {
   const [c] = await db`
     select count(*) filter (where wa_state = 'pool')::int as wa,
+           count(*) filter (where zone_rank >= 3 and (wa_state = 'pool' or call_state = 'pool'))::int as top_zone,
            count(*) filter (where call_state = 'pool' and (call_next is null or call_next <= ${day}))::int as calls,
            count(*) filter (where call_state = 'pool' and call_next > ${day})::int as calls_later
       from prospects where status = 'active' and reserved_for is null`;
@@ -57,7 +58,7 @@ async function assignWa(tx, u, day) {
        where status = 'active' and wa_state = 'pool'
          and (owner_id is null or owner_id = ${u.id}) and reserved_for is null
          and not (call_state = 'assigned' or (call_state = 'done' and call_day = ${day}))
-       order by (owner_id = ${u.id}) desc nulls last, priority desc, id
+       order by (owner_id = ${u.id}) desc nulls last, zone_rank desc, priority desc, id
        limit ${need})
     update prospects p set wa_state = 'assigned', wa_user = ${u.id}, wa_day = ${day}, owner_id = coalesce(p.owner_id, ${u.id})
       from picked where p.id = picked.id
@@ -80,7 +81,7 @@ export async function callableCount(db, u, day) {
 async function assignCalls(tx, u, day, batch) {
   const rows = await tx`
     with picked as (
-      select id, row_number() over (order by (owner_id = ${u.id}) desc nulls last, call_attempts desc, priority desc, id) as rn
+      select id, row_number() over (order by (owner_id = ${u.id}) desc nulls last, zone_rank desc, call_attempts desc, priority desc, id) as rn
         from prospects
          ${callableFor(tx, u, day)}
        order by rn

@@ -166,10 +166,12 @@ export function callScript(p, userName) {
   const nueva = isNew(p, issue);
   const problema = lower(p.problem || (nueva ? 'no tiene una página web propia' : 'tiene algunos detalles que hacen perder clientes'));
 
+  const boss = (p.phones || []).find((x) => x.who === 'owner' && x.who_name) || (p.phones || []).find((x) => x.who === 'manager' && x.who_name);
+
   const steps = [
     {
-      t: '1. Saluda y pregunta por el encargado',
-      s: `${greeting()}, ¿hablo con ${p.name}? Mi nombre es ${closer}, de SV WebStudio; hacemos páginas web para negocios de Lima. ¿Con quién puedo hablar sobre la página web del negocio?`,
+      t: boss ? `1. Saluda y pide hablar con ${boss.who_name}` : '1. Saluda y pregunta por el dueño o encargado',
+      s: boss ? `${greeting()}, ¿hablo con ${boss.who_name}? Le saluda ${closer}, de SV WebStudio; hacemos páginas web para negocios de Lima. Le llamo por la página web de ${p.name}.` : `${greeting()}, ¿hablo con ${p.name}? Mi nombre es ${closer}, de SV WebStudio; hacemos páginas web para negocios de Lima. ¿Me comunica, por favor, con el dueño o con la persona encargada?`,
     },
     {
       t: '2. Explica lo que encontraste',
@@ -194,7 +196,7 @@ export function callScript(p, userName) {
   return [
     ...steps,
     { t: 'Si dice que sí', s: '¡Perfecto! Anoto el número y el nombre, y se la enviamos hoy o mañana. → Marca «Interesado» y escribe en la nota el WhatsApp, el nombre de la persona y lo que te dijo.' },
-    { t: 'Si no es el encargado', s: '¿Me podría decir con quién hablo sobre la página web y a qué hora lo encuentro? → Anota el nombre y la hora en la nota y marca «No contestó» para volver a llamar otro día.' },
+    { t: 'Si contesta recepción o caja', s: 'Gracias. Es sobre la página web del negocio y quisiera explicárselo directamente al dueño o encargado. ¿Me lo puede pasar, o me dice su nombre y a qué hora lo encuentro? → En «¿Quién contestó?» elige «Recepción o caja», anota el nombre y la hora en la nota y marca «No contestó» para volver a llamar otro día.' },
     { t: 'Si pregunta el precio', s: nueva
       ? 'La página web nueva cuesta S/ 300 en un solo pago, o S/ 89 al mes por 12 meses con dominio, hosting y mantenimiento incluidos. Es precio de lanzamiento hasta el 31 de diciembre y queda lista en 48 horas. Tiene garantía: si no le entregamos lo acordado, le devolvemos el 100%. Por eso primero le mandamos el diseño de prueba gratis, para que vea si le gusta.'
       : 'Depende de lo que haya que corregir; un arreglo como este empieza en S/ 100. Si prefiere una web nueva, cuesta S/ 300 en un solo pago o S/ 89 al mes por 12 meses, todo incluido (precio de lanzamiento hasta el 31 de diciembre). Tiene garantía: si no le entregamos lo acordado, le devolvemos el 100%. Por eso primero le mandamos la versión de prueba gratis.' },

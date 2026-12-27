@@ -205,6 +205,31 @@ function renderCalls() {
   }
 }
 
+// Qué se sabe de quién contesta ese número. «Confirmado» solo si alguien del equipo ya habló con esa persona.
+function whoLine(ph) {
+  const n = ph.who_name ? ` (${ph.who_name})` : '', d = ph.who_day ? ` el ${ph.who_day.slice(8)}/${ph.who_day.slice(5, 7)}` : '';
+  if (ph.who === 'owner') return h('p', { class: 'who-line ok' }, `Es el dueño${n}, confirmado en llamada${d}`);
+  if (ph.who === 'manager') return h('p', { class: 'who-line ok' }, `Es el encargado${n}, confirmado en llamada${d}`);
+  if (ph.who === 'reception') return h('p', { class: 'who-line warn' }, `Contesta recepción o caja${n}: pide hablar con el dueño`);
+  return h('p', { class: 'who-line' }, 'Sin confirmar quién contesta: pregunta por el dueño');
+}
+
+function factsBox(f) {
+  const row = (k, ...v) => [h('dt', {}, k), h('dd', {}, ...v)];
+  const none = (t) => h('span', { class: 'muted' }, t);
+  const stars = f.rating != null ? `${String(f.rating).replace('.', ',')} de 5` : null;
+  const rev = f.reviews != null ? `${f.reviews} ${f.reviews === 1 ? 'reseña' : 'reseñas'}` : null;
+  return h('dl', { class: 'facts' },
+    ...row('Dónde está', f.address || f.district || none('Sin dato'), f.address && f.district && !f.address.includes(f.district) ? `, ${f.district}` : '', f.topZone ? h('span', { class: 'chip new' }, 'Zona prioritaria') : '',
+      h('a', { href: f.maps, target: '_blank', rel: 'noopener' }, f.mapsExact ? 'Ver en Google Maps' : 'Buscar en Google Maps')),
+    ...row('Rubro', f.category || none('Sin dato')),
+    ...row('En Google', stars || rev ? [stars, rev].filter(Boolean).join(' · ') : none('Sin dato: míralo en Maps')),
+    ...row('Clientela', f.reviews >= 50 ? 'Muchas reseñas: es probable que tenga clientes frecuentes' : none('Sin dato: pregúntale si sus clientes vuelven')),
+    ...row('Abierto desde', f.since ? String(f.since) : none('Sin dato: pregúntale hace cuánto atiende')),
+    ...row('Web', f.web ? h('a', { href: /^https?:\/\//i.test(f.web) ? f.web : `https://${f.web}`, target: '_blank', rel: 'noopener' }, f.web.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')) : 'No tiene web registrada'),
+  );
+}
+
 function callCard(p) {
   let dialed = p.dialed;
   const results = h('div', { class: 'results' });
@@ -216,19 +241,37 @@ function callCard(p) {
   const unlock = () => { dialed = true; btns.forEach((b) => (b.disabled = false)); lockHint.hidden = true; };
   if (dialed) lockHint.hidden = true;
 
-  const phones = h('div', { class: 'actions' }, (p.phones || []).map((ph) => {
-    const a = h('a', { class: 'btn dark grow', href: 'tel:' + ph.tel }, icon('phone'), `Llamar · ${ph.label}`, h('span', { class: 'num' }, ph.show));
+  // Al volver de la llamada la página se recarga: recuerda qué número se marcó.
+  const telKey = `sv-tel-${p.id}`;
+  let tel = p.phones?.length === 1 ? p.phones[0].tel : p.dialed ? sessionStorage.getItem(telKey) : null, who = null;
+  const phones = h('div', { class: 'phones' }, (p.phones || []).map((ph) => {
+    const a = h('a', { class: 'btn dark', href: 'tel:' + ph.tel }, icon('phone'), `Llamar · ${ph.label}`, h('span', { class: 'num' }, ph.show));
     a.addEventListener('click', () => {
+      tel = ph.tel;
+      sessionStorage.setItem(telKey, tel);
       fetch('/api/closer?a=dial', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', 'X-SV': '1' }, body: JSON.stringify({ id: p.id }) }).catch(() => {});
       setTimeout(unlock, 300);
     });
-    return a;
+    return h('div', { class: 'phone' }, a, whoLine(ph));
   }));
+
+  const whoName = h('input', { class: 'input', placeholder: 'Su nombre (opcional)', maxlength: '60', 'aria-label': 'Nombre de quien contestó', hidden: true });
+  const whoBtns = [['owner', 'Dueño'], ['manager', 'Encargado'], ['reception', 'Recepción o caja']].map(([k, label]) =>
+    h('button', { class: 'res answered', type: 'button', 'aria-pressed': 'false', onclick: () => {
+      if (!tel) return toast('Primero toca el número al que llamaste.');
+      who = who === k ? null : k;
+      whoBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(['owner', 'manager', 'reception'][i] === who)));
+      whoName.hidden = !who;
+    } }, label));
 
   const left = h('div', { class: 'call-col' },
     h('div', { class: 'row' }, h('div', { style: 'min-width:0' }, h('div', { class: 'name', style: 'font-size:22px' }, p.name), h('p', { class: 'problem' }, p.problem || '')), needChip(p.need)),
     p.waDone ? h('p', { class: 'hint ok', style: 'display:flex;gap:8px' }, icon('wa'), h('span', {}, 'Ya le escribieron por WhatsApp: pregúntale si vio el mensaje.')) : null,
+    factsBox(p.facts),
+    p.note ? h('p', { class: 'hint' }, h('b', {}, 'Nota anterior: '), p.note) : null,
     phones,
+    h('div', {}, h('p', { class: 'label' }, '¿Quién contestó? (opcional)'), h('div', { class: 'results' }, whoBtns)),
+    whoName,
     h('div', {}, h('p', { class: 'label' }, '¿Cómo te fue?'), results),
     lockHint,
     note,
@@ -244,7 +287,7 @@ function callCard(p) {
     if (result === 'no_answer' && !confirm('¿No contestó? Se volverá a llamar otro día.')) return;
     btns.forEach((b) => (b.disabled = true));
     try {
-      await api('closer?a=call_result', { id: p.id, result, note: note.value });
+      await api('closer?a=call_result', { id: p.id, result, note: note.value, ...(who ? { who, who_name: whoName.value, tel } : {}) });
       toast(result === 'interested' ? '¡Excelente! Le avisamos a Franco.' : `Anotado: ${label}`);
       await load();
       window.scrollTo({ top: 0 });
