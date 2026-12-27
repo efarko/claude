@@ -61,16 +61,17 @@ for x in d:
                f"Revisé su web desde el celular y vimos que {x['problem']}, así que algunos {quien} se pueden ir sin escribirles. "
                "Les preparamos gratis una muestra de cómo se vería su web arreglada, para que la vean en su celular, sin compromiso. ¿Se la envío por aquí?")
     phones = [{'label': 'Fijo', 'tel': x['fijo']}] if x.get('fijo') else []
-    rows.append({'name': x['name'], 'priority': 8 if x['category'] == 'barbería' else 0, 'category': x['category'], 'district': x['district'], 'web': x['web'], 'problem': x['problem'], 'need': x['need'],
+    rows.append({'name': x['name'], 'priority': {'barbería': 8, 'casas de reposo': 6}.get(x['category'], 0), 'category': x['category'], 'district': x['district'], 'web': x['web'], 'problem': x['problem'], 'need': x['need'],
                  'wa': x['wa'], 'phones': phones, 'rating': x['rating'], 'reviews': x['reviews'], 'maps': x.get('maps') or '', 'address': x.get('address') or '', 'source': f"Google Maps {fecha} ({r}★, {x['reviews']} reseñas)", 'msg': msg[:600], '_plazo': msg_plazo(x, nom, r, quien)[:600],
                  '_score': (zona(x), 0 if not x['web'] else 1, ORDEN.index(x['category']) if x['category'] in ORDEN else 9, -x['reviews'])})
 rows.sort(key=lambda r: r['_score'])
 for i, r in enumerate(rows):
     r.pop('_score'); plazo = r.pop('_plazo')
-    if r['category'] == 'barbería': r['msg'] = ''  # SV Equipo arma el suyo con el caso de Jhon Dezmen
+    if r['category'] in ('barbería', 'casas de reposo'): r['msg'] = ''  # SV Equipo arma el suyo con el caso de Jhon Dezmen o de Sante
     elif i % 3 != 2: r['msg'] = plazo  # 2 de cada 3 con «número + plazo»; el resto con el mensaje de antes, para comparar respuestas
 json.dump(rows, open(dst, 'w'), ensure_ascii=False, indent=1)
 here = os.path.dirname(os.path.abspath(__file__))
 with open(os.path.join(here, 'exportados.txt'), 'a', encoding='utf-8') as f:
     for r in rows: f.write('\t'.join([r['name'], r['wa'], dominio(r['web']), r['category']]) + '\n')
 print(len(rows), 'prospectos;', sum(1 for r in rows if not r['web']), 'sin web')
+print('Barberías y casas de reposo salen con msg vacío a propósito: SV Equipo arma su mensaje con la página de Jhon Dezmen o de Sante. No les escribas uno.')
