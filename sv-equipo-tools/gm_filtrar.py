@@ -3,7 +3,7 @@
 import json, re, sys, unicodedata, collections, os
 CYR = str.maketrans('АаВЕеКМНОоРрСсТуХхІіЈј', 'AaBEeKMHOoPpCcTyXxIiJj')
 def norm(s): return re.sub(r'[^a-z0-9]+', ' ', unicodedata.normalize('NFD', (s or '').translate(CYR).lower()).encode('ascii', 'ignore').decode()).strip()
-COMUNES = set('clinica clinicas dental dentales consultorio consultorios odontologico odontologica odontologia odontologos dentista dentistas centro centros podologia podologico podologa podologo veterinaria veterinario fisioterapia terapia terapias fisica psicologia psicologico psicologa psicologo psicologos casa casas reposo residencia geriatrico geriatrica hogar asilo integral especializada especializado salud vida care plus center smile smiles sonrisa sonrisas dent feet pet vet spa masajes estetica medico medica lima sede miraflores surco isidro borja molina odonto odontologists odontological denti clinic digital service services peru dra dr doctor doctora'.split())
+COMUNES = set('clinica clinicas dental dentales consultorio consultorios odontologico odontologica odontologia odontologos dentista dentistas centro centros podologia podologico podologa podologo veterinaria veterinario fisioterapia terapia terapias fisica psicologia psicologico psicologa psicologo psicologos casa casas reposo residencia geriatrico geriatrica hogar asilo integral especializada especializado salud vida care plus center smile smiles sonrisa sonrisas dent feet pet vet spa masajes estetica medico medica lima sede miraflores surco isidro borja molina odonto odontologists odontological denti clinic digital service services peru dra dr doctor doctora barberia barberias barber barbers barbershop barbero barberos shop studio salon peluqueria hair style club gentlemen caballeros men'.split())
 def marca(s):
     """Primera palabra propia del nombre, para reconocer otra sede de la misma marca."""
     for t in norm(re.split(r'\s[-|–]\s', s or '')[0]).split():
@@ -33,10 +33,10 @@ try:
 except FileNotFoundError: pass
 for n in json.load(open(status)).get('names', []):
     if marca(n) and len(marca(n)) >= 6: known_marca[marca(n)].add('*')
-EXCL = re.compile(r'canitas|virgen del carmen|roxste|art ?& ?glass', re.I)
+EXCL = re.compile(r'dezmen|yeison|canitas|virgen del carmen|roxste|art ?& ?glass', re.I)
 CHAINS = re.compile(r'multident|dentavida|sanna|auna|clinica internacional|ricardo palma|san pablo|javier prado|oncosalud|vitalia|cuidado de la salud|essalud|minsa|hospital|policlinico municipal|municipal|ciam|centro de salud|puesto de salud|^casa del adulto mayor$|smile ?care|orthoplus|hermanitas|desamparados|parroquia|beneficencia|congregaci|solidari|centro integral de atenci|gratuit|munivet|\bmuni ', re.I)
 SOCIAL = re.compile(r'facebook|instagram|tiktok|linktr|wa\.me|wa\.link|bit\.ly|beacons|taplink|whatsapp|gurugo|paginasamarillas|doctoralia|google\.com|business\.site|youtube', re.I)
-RUBRO = [(r'reposo|geri|adulto mayor|ancian', 'casas de reposo'), (r'pod[oó]log', 'podología'), (r'fisio|terapia f[ií]sica|rehabilit', 'fisioterapia'),
+RUBRO = [(r'barber', 'barbería'), (r'reposo|geri|adulto mayor|ancian', 'casas de reposo'), (r'pod[oó]log', 'podología'), (r'fisio|terapia f[ií]sica|rehabilit', 'fisioterapia'),
          (r'dental|dentista|odont|ortodon', 'clínica dental'), (r'lenguaje', 'terapia de lenguaje'), (r'psic', 'psicología'), (r'veterin', 'veterinaria'), (r'est[eé]tic|spa', 'centro de estética')]
 rows = [x for f in ins for x in json.load(open(f))]
 dom = collections.Counter(re.sub(r'^https?://(www\.)?', '', x['web']).split('/')[0] for x in rows if x['web'] and not SOCIAL.search(x['web']))
@@ -46,11 +46,12 @@ for x in rows:
     if not x['wa'] or not re.fullmatch(r'9\d{8}', x['wa']) or x['closed'] or k in known or k in seen or x['wa'] in known_wa or EXCL.search(x['name']) or CHAINS.search(x['name']): continue
     q = x['query']
     rubro = next((r for p, r in RUBRO if re.search(p, q, re.I)), 'salud')
-    min_rev = 3 if rubro == 'casas de reposo' else 5
+    # En barberías, 40 reseñas o más: señal de clientela fija y de que pueden pagar (Franco, 27/12/2026).
+    min_rev = {'casas de reposo': 3, 'barbería': 40}.get(rubro, 5)
     if x['reviews'] < min_rev or (x['rating'] and x['rating'] < 4.0): continue
     web = '' if (not x['web'] or SOCIAL.search(x['web'])) else x['web']
     if web and dom[re.sub(r'^https?://(www\.)?', '', web).split('/')[0]] >= 3: continue  # cadena con varias sedes
-    district = re.sub(r'^(?:casa de reposo|centro geri[aá]trico|cl[ií]nica dental|consultorio dental|dentista|ortodoncia|fisioterapia|terapia f[ií]sica|pod[oó]logo|podolog[ií]a|terapia de lenguaje|psic[oó]logo infantil|psic[oó]logo|veterinaria|centro de est[eé]tica)\s+', '', q, flags=re.I)
+    district = re.sub(r'^(?:barber[ií]a|barber shop|barbershop|casa de reposo|centro geri[aá]trico|cl[ií]nica dental|consultorio dental|dentista|ortodoncia|fisioterapia|terapia f[ií]sica|pod[oó]logo|podolog[ií]a|terapia de lenguaje|psic[oó]logo infantil|psic[oó]logo|veterinaria|centro de est[eé]tica)\s+', '', q, flags=re.I)
     if district != 'Cercado de Lima': district = district.replace(' Lima', '')
     # La dirección real manda sobre el distrito que se buscó (Google mezcla distritos vecinos).
     addr = x.get('addr') or ''
