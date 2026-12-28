@@ -620,3 +620,13 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
 - Respuestas: ninguna nueva.
 - Rebotes: ninguno nuevo.
 - Ventas en curso: sin cambios (Fortexa interesado, Adrianzen en pausa).
+
+## 28/12/2026 — corrida de la mañana (9:51 Lima)
+
+- Respuestas (ventana de 3 días por el domingo): ninguna de clientes ni prospectos; solo correos personales.
+- Rebotes: ninguno nuevo.
+- Precios nuevos (27/12): landing normal S/ 500 y premium S/ 800, sin planes mensuales; la negociación es de Franco. Ventas que tenían otro precio ofrecido, para que Franco decida (no se les cambia ni se les repite el precio):
+  - Adrianzen (en pausa): se le ofreció S/ 300 o S/ 89 al mes.
+  - Servicios Generales Flores (Franco): se le ofreció S/ 500 o S/ 79 al mes, o S/ 800 o S/ 99 al mes.
+  - BLESD (Franco): propuesta aparte de S/ 1,800.
+- Ventas en curso: sin cambios.
