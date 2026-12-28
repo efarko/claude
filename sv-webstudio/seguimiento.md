@@ -630,3 +630,9 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
   - Servicios Generales Flores (Franco): se le ofreció S/ 500 o S/ 79 al mes, o S/ 800 o S/ 99 al mes.
   - BLESD (Franco): propuesta aparte de S/ 1,800.
 - Ventas en curso: sin cambios.
+
+## 28/12/2026 — corrida de la tarde (4:51 pm Lima)
+
+- Respuestas: ninguna de clientes ni prospectos (solo correos personales).
+- Rebotes: ninguno nuevo.
+- Ventas en curso: sin cambios. Sigue pendiente que Franco decida el precio para Adrianzen y Servicios Generales Flores (ver corrida de la mañana).
