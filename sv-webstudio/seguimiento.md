@@ -672,3 +672,9 @@ Reglas: seguimiento 1 a los 3 días del correo original; seguimiento 2 (el últi
 - Respuestas: ninguna de clientes ni prospectos (solo correos personales).
 - Rebotes: ninguno nuevo.
 - Ventas en curso: sin cambios. Sigue pendiente que Franco decida el precio para Adrianzen y Servicios Generales Flores.
+
+## 01/01/2027 — corrida de la mañana (9:51 Lima)
+
+- Respuestas: ninguna nueva.
+- Rebotes: ninguno nuevo.
+- Ventas en curso: sin cambios. Sigue pendiente que Franco decida el precio para Adrianzen y Servicios Generales Flores.
